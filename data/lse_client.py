@@ -13,6 +13,7 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://download.londonstrategicedge.com"
+MAX_RETRY_WAIT_S = 300     # longest Retry-After we will actually sleep on (quota waits are hours)
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
@@ -36,6 +37,13 @@ def _request(path: str, params: dict | None = None, timeout: int = 900, retries:
             if e.code in (429, 503) and attempt < retries - 1:
                 ra = e.headers.get("Retry-After")
                 wait = int(ra) if ra and ra.isdigit() else 5 * (attempt + 1)
+                # A quota 429 carries Retry-After in HOURS (rows-exhausted: ~58,000s). Sleeping on it
+                # hung the no_agent cron for the full 3600s script timeout and told nobody why.
+                # Fail fast so the run reports the quota instead of timing out.
+                if wait > MAX_RETRY_WAIT_S:
+                    raise RuntimeError(
+                        f"LSE {e.code} retry-after {wait}s > cap {MAX_RETRY_WAIT_S}s: {body[:200]}"
+                    ) from None
                 print(f"  http {e.code}: {body[:120]} — wait {wait}s")
                 time.sleep(wait)
                 continue
