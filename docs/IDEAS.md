@@ -92,3 +92,11 @@ Add to dead list: volume-shock reversal (5d ±5% + 2× volume), gold/US500 100-S
   Long leg −11.2 bps, short leg −12.6 bps; opposite arm +2.3 bps (t 1.37, not evidence).
   Frozen spec: `strategies/us_flow_proxy_spec.md`; result: `docs/US_FLOW_PROXY_TEST.md`.
   No retune, no flip; board is display-only.
+
+## 2026-12-21 — US ETF options OI build-up (price × OI, Monetry-style) — DEAD
+- SPY/QQQ/IWM EOD chains with real OI, 2020–2025: bullish = close ret ≥ +0.25% & matched-OI
+  growth ≥ +1% & call growth > put growth → long ETF next open→close; bearish mirror (short).
+  **FAILED** — combined **−1.95 bps/day, NW t −1.63** (active −2.73 bps, t −1.64, win 47.7%);
+  H1 −3.67 / H2 −0.19 bps (both halves negative); long leg −5.17, short leg −5.33 bps; opposite
+  +1.36 bps (t 1.14, no flip). 1,802 events / 1,065 active days / 1,494 sessions.
+  Spec `strategies/us_etf_oi_buildup_spec.md`; result `docs/US_ETF_OI_BUILDUP_TEST.md`.
