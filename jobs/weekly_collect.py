@@ -15,11 +15,19 @@ DATA = HERE / "data"
 LOGS = HERE / "logs"
 LOGS.mkdir(exist_ok=True)
 
+STOCK_SYMS = "AAPL,MSFT,NVDA,TSLA,AMZN,GOOGL,META,AMD,AVGO,MU"
+
 STEPS = [
     (["data/collect.py", "chains"], 300),
+    # --symbols REPLACES the default list, so the stock names need their own steps or they
+    # silently lag the indices (measured 2026-12-21: stock chains sat at the previous expiry
+    # and stock daily rows stopped at 12-14 while SPY/QQQ/IWM/SPX/NDX/VIX were current).
+    (["data/collect.py", "chains", "--symbols", STOCK_SYMS], 300),
     (["data/collect.py", "underlying"], 600),
+    (["data/collect.py", "underlying", "--symbols", STOCK_SYMS], 600),
     (["data/collect_intraday.py"], 900),
     (["data/collect_spxw_legs.py", "60"], 900),
+    (["data/collect_spxw_0dte.py"], 900),          # rolling 20-session SPXW 0DTE tape (was not scheduled at all)
 ]
 
 
@@ -42,7 +50,8 @@ def main() -> int:
             lines.append("TIMEOUT")
             rc_all = 1
     for f in ["underlying_daily.parquet", "spy_5min.parquet", "qqq_5min.parquet",
-              "spx_5min.parquet", "spxw_condor_tape.parquet", "spy_option_tape.parquet"]:
+              "spx_5min.parquet", "spxw_condor_tape.parquet", "spy_option_tape.parquet",
+              "spxw_0dte_tape.parquet"]:
         p = DATA / f
         lines.append(f"{f}: {'MISSING' if not p.exists() else f'{p.stat().st_size//1024} KB'}")
     log.write_text("\n".join(lines), encoding="utf-8")
