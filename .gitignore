@@ -3,8 +3,9 @@
 .env.*
 *.key
 
-# data, binaries, runtime
-data/
+# data, binaries, runtime (keep collector scripts under data/ tracked)
+data/*
+!data/*.py
 logs/
 .tools/
 __pycache__/

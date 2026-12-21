@@ -141,6 +141,20 @@ actions, licensing, and query commands. **No strategy optimization or backtests 
 
 ---
 
+## 6. SEC EDGAR SIC classification (`company_tickers.json` + `submissions/CIK*.json`) — COMPLETE (snapshot)
+
+- **Source / URLs:** https://www.sec.gov/files/company_tickers.json (ticker → CIK) and https://data.sec.gov/submissions/CIK##########.json (per company: `sic`, `sicDescription`, `name`, `entityType`, `category`) — SEC public data, fair access (descriptive UA, 0.11 s global spacing, 8 threads).
+- **Local storage:** `C:/USA Trading/data/sec_sic/universe_sic.parquet` + per-CIK minimal caches `data/sec_sic/cache/*.json`; collector `data/collect_sec_sic.py`.
+- **Download status:** **COMPLETE** — 2,253 core-universe symbols looked up; **1,787 matched** (1,781 CIKs fetched, 0 errors); 466 unmatched = delisted/renamed tickers absent from SEC's current ticker file (e.g. ANTM, ABC, ABMD, ADS, AKS, ALTR, ANSS …).
+- **Format / columns:** Parquet, one row per symbol: `symbol, cik, sec_name, sic, sic_description, sic_division, entity_type, category, fiscal_year_end, sec_tickers, sec_exchanges, matched, is_etf`.
+- **Coverage:** 1,787/2,253 core universe (79.3 %); **499/499** S&P-500 symbols present in the Dolt universe; all 58 names on the flow-proxy board. SIC divisions: Manufacturing 667, Finance/Insurance/Real Estate 406, Services 304, Transportation/Communications/Utilities 159, Wholesale & Retail 142, Mining 70, Construction 33, Agriculture 4, Unknown 468 (unmatched).
+- **Date range / frequency:** current snapshot (2026-12-21), no history — SIC is sticky metadata but treat as static; no historic reclassification.
+- **Limitations:** current snapshot only; delisted names need manual CIK lookup; `sic_division` is the coarse 10-bucket SEC division; `sic_description` is the fine industry label; ETFs flagged via `is_etf`.
+- **Licensing:** SEC public information (no restriction beyond fair access).
+- **Query command:** `pd.read_parquet("C:/USA Trading/data/sec_sic/universe_sic.parquet")`
+
+---
+
 _Sources queued (pending; each will be added as its own section when downloaded):_
 - Cboe historical volume archives (1995+ .xls) — pending
 - (Kaggle SPY/TSLA/AAPL/NVDA/QQQ EOD 2020-2022 — needs Kaggle login; not downloaded)

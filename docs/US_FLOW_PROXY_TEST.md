@@ -47,7 +47,7 @@ the running books.
 
 ## Board output (display only; NOT a trade signal)
 
-`board_latest.csv` = the latest FINRA date (2026-12-18) passing candidates with flow label:
+`board_latest.csv` (sector-annotated: `board_latest_sector.csv` via SEC SIC `data/sec_sic/universe_sic.parquet`) = the latest FINRA date (2026-12-18) passing candidates with flow label:
 15 BULLISH (e.g. TXN, WMT, GILD, MA, USB, AMT, WFC, AXP, ADBE, C, BMY, UNP, JPM, PANW, TSLA),
 3 BEARISH (LRCX, MU, MRK), 40 UNCONFIRMED (volume shock but SVR not confirming: GM, ACN, VZ,
 AAPL, PEP, CSCO, TMUS, ISRG, PG, BLK, IBM, GD …). Use as a readability monitor of "who traded
