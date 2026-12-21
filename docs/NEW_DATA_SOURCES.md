@@ -122,6 +122,25 @@ actions, licensing, and query commands. **No strategy optimization or backtests 
 
 ---
 
+## 5. GitHub `anahatsingh-ui/options-dataset-hist` (EOD option chains SPY/QQQ/IWM) — COMPLETE (2020–2025)
+
+- **Source / URL:** https://github.com/anahatsingh-ui/options-dataset-hist — preservation mirror (MIT, © 2025 Philipp D. Dubach) of the Dubach SPY/QQQ/IWM EOD option-chain dataset (README: 53.4M rows total, SPY 2008–2025, QQQ 2011–2025, IWM 2012–2025; claimed 4 pm ET snapshots).
+- **Local storage:**
+  - QQQ/IWM 2020–2025 + ETFs' underlying prices: `C:\USA Trading\data\dubach\{qqq,iwm}\options_{yr}.parquet`, `data\dubach\{qqq,iwm,spy}\underlying_prices.parquet` — **~709 MB** (collector `data/collect_dubach_etfs.py`).
+  - SPY 2020–2023/2025: `backtests\spy_lab_history_20261221\options_{yr}.parquet`; SPY 2024: `backtests\spy_2024_pilot_20261220\options_2024.parquet` (56,948,550 B). Details: `docs/SPY_HISTORY_2020_2025_COVERAGE.md`, `docs/SPY_2024_OPTIONS_PILOT.md`, `docs/QQQ_IWM_OPTIONS_COVERAGE.md`.
+- **Download status:** **COMPLETE** for 2020–2025 × {SPY, QQQ, IWM}; all PAR1-validated, one file at a time; no auth.
+- **Format / tables:** Parquet, one file per ETF-year (`options_{year}.parquet`), row = one EOD contract quote; separate `underlying_prices.parquet` per ETF (daily OHLC, adjusted close, volume, dividends, splits).
+- **Columns + types:** SPY files 21 cols: contract_id (str), symbol, expiration (date), strike (float), type (Call/Put), last, mark, bid, bid_size (int), ask, ask_size (int), volume (int), open_interest (int), date (date), implied_volatility (float), delta, gamma, theta, vega, rho (float), in_the_money (bool). **QQQ/IWM files 23 cols** = same 21 + `id`, `created_at` (mirror row metadata; not a quote timestamp). Underlying: 12 cols incl. adjusted_close, dividend_amount, split_coefficient, created_at.
+- **Date range / counts:** SPY 2020–2025: 2,346,116 / 2,555,800 / 2,252,820 / 1,943,946 / 2,292,800 / 2,320,196 rows; QQQ 2020–2025: 1.49M→2.00M rows/yr (9.68M total); IWM: 1.01M→1.23M rows/yr (7.32M total). Underlying daily: QQQ 1999-11-01→2025-12-15 (6,571 rows), IWM 2000-05-26→2025-12-15 (6,427), SPY 1999-11-01→2025-12-12 (6,570).
+- **Date gaps found (documented, never backfilled):** 2020-06-23 missing in **all three** ETF files; IWM 2024 missing 2024-10-09; SPY 2025 ends 2025-12-12, QQQ/IWM 2025 end 2025-12-15; SPY 2024 has 2 MLK-day (2024-01-15) artefact rows. Files correctly exclude holidays incl. 2025-01-09 (Carter closure).
+- **Frequency / timestamps:** daily EOD (one quote row per contract per session); **no intraday quote timestamp column** (no timezone; "4 pm ET snapshot" is the README claim, unverified).
+- **Field availability:** bid/ask + sizes, last/mark, volume, open_interest, IV, 5 greeks, in_the_money. Free OI/volume history for **SPY/QQQ/IWM only**; single-stock US option OI history remains unavailable free (DoltHub chains lack volume+OI: section 1).
+- **Known limitations / corporate actions:** raw strike prices across splits/expiries as published by source; no adjustments applied; quote quality per year in the coverage docs (ok = bid>0 & ask≥bid & spread≤20% mid: ~78–88%; crossed quotes rare except SPY 2021 1,540 rows / QQQ 2025 54 / IWM 2025 93); bid_size/ask_size provenance unverified; sizes median 50–100.
+- **Licensing:** MIT (© 2025 Philipp D. Dubach) — preservation mirror; attribution required; see repo LICENSE.
+- **Query command:** `pd.read_parquet(r"C:/USA Trading/data/dubach/qqq/options_2024.parquet", columns=["date","expiration","strike","type","bid","ask","volume","open_interest"])`
+
+---
+
 _Sources queued (pending; each will be added as its own section when downloaded):_
 - Cboe historical volume archives (1995+ .xls) — pending
 - (Kaggle SPY/TSLA/AAPL/NVDA/QQQ EOD 2020-2022 — needs Kaggle login; not downloaded)
