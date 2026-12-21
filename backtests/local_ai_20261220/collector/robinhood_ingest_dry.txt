@@ -1,0 +1,27 @@
+=== local_ai quote collector dry run | 2026-12-17 | provider=robinhood_mcp | mode=dry/virtual ===
+run_id=re7dd1ab13dc1  out_root=dry_run_robinhood\2026-12-17
+signal #2 correlation: NEUTRAL  mean=0.5008 pairs=45 window=['2026-11-17', '2026-12-16'] as_of=2026-12-16
+signal #3 ratio:      NEUTRAL  VIX=23.770000457763672 VIX3M=24.510000228881836 ratio=0.9698 as_of=2026-12-16
+reference spots: SPX={'value': 7301.330078125, 'as_of': '2026-12-18', 'source': 'data/spx_vix_daily.parquet (last completed close)'} | SPY={'value': 727.3900146484375, 'as_of': '2026-12-18', 'source': 'data/underlying_daily_long.parquet (last completed close)'}
+window 09:40:00 (094000): status=ok capture=ok attempts=1 disconnects=0 within_30s=True contracts=4 quoted=4 rejected=4 dup_packets=0
+  [09:40:00] SPXW  261217C07300000 buy bid=4.1 ask=4.4 sz=2/1 age=3.0s ref=None signal=NEUTRAL reject=STALE_QUOTE
+  [09:40:00] SPXW  261217P07300000 buy bid=4.0 ask=4.3 sz=1/2 age=3.0s ref=None signal=NEUTRAL reject=STALE_QUOTE
+  [09:40:00] SPY   261218P00723000 buy bid=3.4 ask=3.6 sz=3/2 age=3.0s ref=None signal=NEUTRAL reject=STALE_QUOTE
+  [09:40:00] SPY   261218P00712000 sell bid=1.9 ask=2.1 sz=2/3 age=3.0s ref=None signal=NEUTRAL reject=STALE_QUOTE
+decisions:
+  09:40:00 spxw_atm: signal=NEUTRAL status=no_entry reason=SIGNAL_NEUTRAL
+  09:40:00 spy_put_vertical: signal=NEUTRAL status=no_entry reason=SIGNAL_NEUTRAL
+ledger: empty (no package entered)
+earnings #4: registry=869 entries, captures_planned=2, corporate_action=TODO_UNVERIFIED, multiplier=TODO_UNVERIFIED
+  #4 2026-12-17 15:40 [MU] E day, exit before results schedule=TODO_UNVERIFIED
+  #4 2026-12-17 15:40 [AAPL,AMD,AMZN+6] non-event control day (28-day placebo)
+disconnect log: 0 event(s) -> none (no disconnects)
+duplicates dropped by dedupe: 0
+files written:
+  raw      dry_run_robinhood\2026-12-17\raw\re7dd1ab13dc1_094000.json
+  decisions dry_run_robinhood\2026-12-17\derived\decisions.json
+entitlement: vendor=robinhood_mcp delay=3.0s consolidated_nbbo=False historical=False script_callable=False quotes=True
+NO LIVE ACTIVATION: fixtures only; no orders, no broker, no scheduling created.
+ingest file: fixtures\mcp_quotes_sample.json
+instrument map: fixtures\mcp_quotes_sample.map.json
+receipt_utc: 2026-12-17T14:40:00.123Z (age/delay anchor)

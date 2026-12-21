@@ -1,0 +1,31 @@
+=== A) correlation shock convexity (#2) + VIX/VIX3M inversion (#3): move-size evidence ===
+eligible days: H1 1491  H2 1494
+state | H1 n/abs bp/net short bp | H2 n/abs bp/net short bp | pooled short t
+all              |  1490 /  51.58 /  -3.69 |  1494 /  60.65 /  -3.95 | -2.49
+inverted>=1.00   |   154 / 123.65 /  -7.96 |    76 / 133.39 / -18.74 | -0.98
+steep<=0.85      |   595 /  30.91 /  -3.10 |   435 /  39.53 /  -0.74 | -1.40
+SPY down         |   670 /  59.35 /  -6.22 |   687 /  68.34 /  -3.70 | -1.91
+highCorr>=0.60   |   259 /  80.71 /  -4.60 |   366 /  88.03 /  -5.33 | -1.03
+lowCorr<=0.20    |    96 /  37.91 /  -5.19 |   123 /  44.93 /   3.57 | -0.07
+
+P(|move|>=100bp) by state (high-state vs baseline):
+  all              H1  13.0%  H2  17.4%  median abs   38.5
+  inverted>=1.00   H1  45.5%  H2  51.3%  median abs   90.5
+  steep<=0.85      H1   2.9%  H2   6.2%  median abs   26.1
+  SPY down         H1  17.0%  H2  21.0%  median abs   44.8
+  highCorr>=0.60   H1  27.8%  H2  33.1%  median abs   66.5
+  lowCorr<=0.20    H1   4.2%  H2   7.3%  median abs   33.3
+
+=== incremental information of correlation vs VIX (Codex: test before spending on #2) ===
+high-corr days split by PRIOR VIX band, mean abs next move bp (H1/H2):
+  VIX<15   highcorr H1 n=  45 abs= 23.59 | H2 n=   4 abs= 38.58 || all-days H1 abs= 29.97 | H2 abs= 37.04
+  15-25    highcorr H1 n= 108 abs= 66.23 | H2 n= 228 abs= 67.22 || all-days H1 abs= 61.64 | H2 abs= 55.64
+  >25      highcorr H1 n= 106 abs=119.71 | H2 n= 134 abs=124.90 || all-days H1 abs=110.45 | H2 abs=118.49
+
+=== B) pre-earnings (#4): availability of required 15:40 C/P bars (from research.py audit) ===
+see rerun.txt lines: event False 0/115, True 0/65  (0 events have any identical strike C&P bar)
+
+=== C) delta-hedged stock options (#6): signal census on A ===
+|r_stock - r_SPY| >= 4% with vol >= 1.5x20d-median: H1 380 name-days, H2 514 name-days (total 894 of 3821 eligible)
+low tail <= 1% (same activity filter): H1 551, H2 418
+per-year qualifying name-days: {2015: 45, 2016: 52, 2017: 58, 2018: 79, 2019: 57, 2020: 89, 2021: 63, 2022: 72, 2023: 70, 2024: 91, 2025: 97, 2026: 121}

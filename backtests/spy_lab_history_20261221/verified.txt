@@ -1,0 +1,16 @@
+﻿Verified all identities, dates, eligibility, required sides, fees and cash flows
+        size       mean      sum
+priced                          
+False     87 -25.456552 -2214.72
+True     135   4.358519   588.40
+net total -1626.32 component correlation -0.775276135673954 wins 109
+prior rows cp    term 
+Call  back     220
+      front     63
+Put   back     219
+      front     64
+Name: prev_bid, dtype: int64
+raw matches date 988
+raw matches exit 988
+raw matches prev 620
+front missing on prior day, rows 315 of which expiry absent 314

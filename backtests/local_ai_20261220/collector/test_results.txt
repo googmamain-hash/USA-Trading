@@ -1,0 +1,141 @@
+PASS test_dst_spring_forward :: DST spring-forward: sessions switch UTC-5 -> UTC-4 on 2026-03-08
+PASS test_dst_fall_back :: DST fall-back: sessions switch UTC-4 -> UTC-5 on 2026-11-01
+PASS test_holiday_skip :: NYSE holidays are skipped by is_session / prev_session
+PASS test_half_day_flag :: 13:00 ET early closes: day after Thanksgiving, Christmas Eve, Jul 3
+PASS test_signal_stale_and_incomplete_rejected :: Missing/stale inputs -> state 'unknown' with a reason, never a guess
+PASS test_no_lookahead :: Signals use only closes strictly before the signal date
+PASS test_signals_fail_closed_real_data :: Frozen parquet inputs: eligibility decided by the last completed session
+PASS test_strike_tie_resolves_lower :: Nearest listed strike with ties to the LOWER strike
+PASS test_vertical_distinct_strikes :: Distinct strikes mandatory: colliding targets step the short down
+PASS test_fees :: $0.64 RT/contract + half quoted spread each way + $0.01/share each way
+PASS test_stale_quote_rejected :: age > 2 s -> STALE_QUOTE, no entry, no ledger row
+PASS test_missing_leg_rejected :: A dropped leg -> MISSING_LEG for that package, others unaffected
+PASS test_duplicate_packet_deduped :: Duplicate packets collapse to one record per (run_id, window, contract)
+PASS test_restart_after_entry_no_double_enter :: A restart with the same run_id never re-enters or rewrites raw files
+PASS test_missing_exit_full_debit_loss_ledger :: A missing/invalid exit stays in the ledger at FULL DEBIT LOSS
+PASS test_crossed_market_rejected :: bid >= ask -> CROSSED_MARKET
+PASS test_debit_cap_rejected :: debit >= finite payoff cap -> DEBIT_CAP_EXCEEDED (debit only, too)
+PASS test_credit_package_rejected :: A credit instead of a debit -> NOT_DEBIT
+PASS test_size_insufficient_rejected :: Zero size -> SIZE_INSUFFICIENT (size must cover the legs)
+PASS test_window_missed_disconnect_logged_no_gap_fill :: Disconnects are logged; a window with no snapshot leaves missing data
+PASS test_disconnect_recovers_and_is_logged :: A single disconnect inside the window is logged but capture still works
+PASS test_raw_snapshots_immutable :: Raw snapshots are write-once: overwriting raises FileExistsError
+PASS test_split_boundary_contracts_change_between_sessions :: Expiry/root change across sessions and a stock split never collide
+PASS test_closed_package_pnl_and_fees :: Closed packages: gross = (credit - debit) x 100, fees per frozen O
+PASS test_fixture_replay_byte_identical :: FixtureProvider replays are byte-identical for (date, window, contract)
+PASS test_entitlement_records :: Entitlement gaps are explicit: LSE has no quotes, Robinhood is MCP-only
+PASS test_earnings_module :: #4: AMC registry, E-1/E captures, 1-3 DTE expiry, 28-day placebo
+PASS test_fixture_guard_keeps_real_dir_clean :: Synthetic fixtures are refused for the real storage root
+
+SUMMARY: 28/28 passed, 0 failed
+ALL TESTS PASSED
+
+=== 2026-12-20 extension: Robinhood-MCP file ingest + --emit-contracts (37 tests total) ===
+PASS test_dst_spring_forward :: DST spring-forward: sessions switch UTC-5 -> UTC-4 on 2026-03-08
+PASS test_dst_fall_back :: DST fall-back: sessions switch UTC-4 -> UTC-5 on 2026-11-01
+PASS test_holiday_skip :: NYSE holidays are skipped by is_session / prev_session
+PASS test_half_day_flag :: 13:00 ET early closes: day after Thanksgiving, Christmas Eve, Jul 3
+PASS test_signal_stale_and_incomplete_rejected :: Missing/stale inputs -> state 'unknown' with a reason, never a guess
+PASS test_no_lookahead :: Signals use only closes strictly before the signal date
+PASS test_signals_fail_closed_real_data :: Frozen parquet inputs: eligibility decided by the last completed session
+PASS test_strike_tie_resolves_lower :: Nearest listed strike with ties to the LOWER strike
+PASS test_vertical_distinct_strikes :: Distinct strikes mandatory: colliding targets step the short down
+PASS test_fees :: $0.64 RT/contract + half quoted spread each way + $0.01/share each way
+PASS test_stale_quote_rejected :: age > 2 s -> STALE_QUOTE, no entry, no ledger row
+PASS test_missing_leg_rejected :: A dropped leg -> MISSING_LEG for that package, others unaffected
+PASS test_duplicate_packet_deduped :: Duplicate packets collapse to one record per (run_id, window, contract)
+PASS test_restart_after_entry_no_double_enter :: A restart with the same run_id never re-enters or rewrites raw files
+PASS test_missing_exit_full_debit_loss_ledger :: A missing/invalid exit stays in the ledger at FULL DEBIT LOSS
+PASS test_crossed_market_rejected :: bid >= ask -> CROSSED_MARKET
+PASS test_debit_cap_rejected :: debit >= finite payoff cap -> DEBIT_CAP_EXCEEDED (debit only, too)
+PASS test_credit_package_rejected :: A credit instead of a debit -> NOT_DEBIT
+PASS test_size_insufficient_rejected :: Zero size -> SIZE_INSUFFICIENT (size must cover the legs)
+PASS test_window_missed_disconnect_logged_no_gap_fill :: Disconnects are logged; a window with no snapshot leaves missing data
+PASS test_disconnect_recovers_and_is_logged :: A single disconnect inside the window is logged but capture still works
+PASS test_raw_snapshots_immutable :: Raw snapshots are write-once: overwriting raises FileExistsError
+PASS test_split_boundary_contracts_change_between_sessions :: Expiry/root change across sessions and a stock split never collide
+PASS test_closed_package_pnl_and_fees :: Closed packages: gross = (credit - debit) x 100, fees per frozen O
+PASS test_fixture_replay_byte_identical :: FixtureProvider replays are byte-identical for (date, window, contract)
+PASS test_entitlement_records :: Entitlement gaps are explicit: LSE has no quotes, Robinhood is MCP-only
+PASS test_earnings_module :: #4: AMC registry, E-1/E captures, 1-3 DTE expiry, 28-day placebo
+PASS test_fixture_guard_keeps_real_dir_clean :: Synthetic fixtures are refused for the real storage root
+PASS test_robinhood_file_parse_string_prices :: MCP file: string prices -> floats, raw nanosecond strings preserved
+PASS test_robinhood_file_stale_rejected :: file ingest: updated_at 3 s before receipt -> STALE_QUOTE, no entry
+PASS test_robinhood_file_crossed_rejected :: fresh MCP file with bid > ask -> CROSSED_MARKET
+PASS test_robinhood_file_missing_leg :: dropped result -> MISSING_LEG for that package, others unaffected
+PASS test_robinhood_delay_seconds_computed :: entitlement delay_seconds = receipt_utc - updated_at (computed)
+PASS test_emit_contracts_both_arms :: emit-contracts: both arms, ties-lower ATM, floor vertical, MCP hint
+PASS test_robinhood_file_replay_byte_identical :: same ingest file -> byte-identical raw snapshot on replay
+PASS test_robinhood_file_entry_and_exit_close :: fresh MCP files enter at 09:40 and close at 15:50 through the ledger
+PASS test_robinhood_file_missing_exit_full_debit_loss :: file path: a stale exit stays at FULL DEBIT LOSS pending_review
+
+SUMMARY: 37/37 passed, 0 failed
+ALL TESTS PASSED
+
+========================================================================
+2026-12-20 - AUDIT CORRECTIONS 2/3/4 (strict 0DTE expiry==session date,
+live --spot-json/--strikes-json underlying reference, one ingest
+timestamp/execution validation checklist with per-reason reject codes)
+python tests.py  ->  56/56 PASS, 0 failed  (37 original tests unchanged-or-
+  minimally updated for the retired DTE>=1 rule + 13 new audit regression
+  tests + the 6 mcp_direct tests added in this folder by a parallel task)
+------------------------------------------------------------------------
+PASS test_dst_spring_forward :: DST spring-forward: sessions switch UTC-5 -> UTC-4 on 2026-03-08
+PASS test_dst_fall_back :: DST fall-back: sessions switch UTC-4 -> UTC-5 on 2026-11-01
+PASS test_holiday_skip :: NYSE holidays are skipped by is_session / prev_session
+PASS test_half_day_flag :: 13:00 ET early closes: day after Thanksgiving, Christmas Eve, Jul 3
+PASS test_signal_stale_and_incomplete_rejected :: Missing/stale inputs -> state 'unknown' with a reason, never a guess
+PASS test_no_lookahead :: Signals use only closes strictly before the signal date
+PASS test_signals_fail_closed_real_data :: Frozen parquet inputs: eligibility decided by the last completed session
+PASS test_strike_tie_resolves_lower :: Nearest listed strike with ties to the LOWER strike
+PASS test_vertical_distinct_strikes :: Distinct strikes mandatory: colliding targets step the short down
+PASS test_fees :: $0.64 RT/contract + half quoted spread each way + $0.01/share each way
+PASS test_stale_quote_rejected :: age > 2 s -> STALE_QUOTE, no entry, no ledger row
+PASS test_missing_leg_rejected :: A dropped leg -> MISSING_LEG for that package, others unaffected
+PASS test_duplicate_packet_deduped :: Duplicate packets collapse to one record per (run_id, window, contract)
+PASS test_restart_after_entry_no_double_enter :: A restart with the same run_id never re-enters or rewrites raw files
+PASS test_missing_exit_full_debit_loss_ledger :: A missing/invalid exit stays in the ledger at FULL DEBIT LOSS
+PASS test_crossed_market_rejected :: bid >= ask -> CROSSED_MARKET
+PASS test_debit_cap_rejected :: debit >= finite payoff cap -> DEBIT_CAP_EXCEEDED (debit only, too)
+PASS test_credit_package_rejected :: A credit instead of a debit -> NOT_DEBIT
+PASS test_size_insufficient_rejected :: Zero size -> SIZE_INSUFFICIENT (size must cover the legs)
+PASS test_window_missed_disconnect_logged_no_gap_fill :: Disconnects are logged; a window with no snapshot leaves missing data
+PASS test_disconnect_recovers_and_is_logged :: A single disconnect inside the window is logged but capture still works
+PASS test_raw_snapshots_immutable :: Raw snapshots are write-once: overwriting raises FileExistsError
+PASS test_split_boundary_contracts_change_between_sessions :: Expiry/root change across sessions and a stock split never collide
+PASS test_closed_package_pnl_and_fees :: Closed packages: gross = (credit - debit) x 100, fees per frozen O
+PASS test_fixture_replay_byte_identical :: FixtureProvider replays are byte-identical for (date, window, contract)
+PASS test_entitlement_records :: Entitlement gaps are explicit: LSE has no quotes, Robinhood is MCP-only
+PASS test_earnings_module :: #4: AMC registry, E-1/E captures, 1-3 DTE expiry, 28-day placebo
+PASS test_fixture_guard_keeps_real_dir_clean :: Synthetic fixtures are refused for the real storage root
+PASS test_robinhood_file_parse_string_prices :: MCP file: string prices -> floats, raw nanosecond strings preserved
+PASS test_robinhood_file_stale_rejected :: file ingest: updated_at 3 s before receipt -> STALE_QUOTE, no entry
+PASS test_robinhood_file_crossed_rejected :: fresh MCP file with bid > ask -> CROSSED_MARKET
+PASS test_robinhood_file_missing_leg :: dropped result -> MISSING_LEG for that package, others unaffected
+PASS test_robinhood_delay_seconds_computed :: entitlement delay_seconds = receipt_utc - updated_at (computed)
+PASS test_emit_contracts_both_arms :: emit-contracts: both arms, ties-lower ATM, floor vertical, MCP hint
+PASS test_robinhood_file_replay_byte_identical :: same ingest file -> byte-identical raw snapshot on replay
+PASS test_robinhood_file_entry_and_exit_close :: fresh MCP files enter at 09:40 and close at 15:50 through the ledger
+PASS test_robinhood_file_missing_exit_full_debit_loss :: file path: a stale exit stays at FULL DEBIT LOSS pending_review
+PASS test_zero_dte_strict_expiry_both_arms :: audit #2: BOTH arms expire ON the session date; never substituted
+PASS test_ingest_expiry_mismatch_rejected_both_arms :: audit #2 ingest: wrong expiry -> EXPIRY_MISMATCH for THAT arm only
+PASS test_emit_live_spot_json_selects_from_listed_strikes :: audit #3: fresh --spot-json + --strikes-json drive the selection
+PASS test_emit_spot_json_stale_refused :: audit #3: a reference older than 30 s -> REFERENCE_STALE, no output
+PASS test_emit_spot_json_unavailable_refused :: audit #3: missing/unreadable/partial spot reference -> REFERENCE_UNAVAILABLE
+PASS test_real_mode_requires_fresh_spot_and_listed_strikes :: audit #3: --allow-real-root requires --spot-json AND --strikes-json
+PASS test_ingest_session_mismatch_rejected :: audit #4: a receipt outside the intended trading session -> SESSION_MISMATCH
+PASS test_ingest_timestamp_fabricated_rejected :: audit #4: missing updated_at or receipt < updated_at -> TIMESTAMP_FABRICATED
+PASS test_ingest_legs_unsynchronized_rejected :: audit #4: legs quoted at different receipt times -> LEGS_UNSYNCHRONIZED
+PASS test_ingest_multiplier_mismatch_rejected :: audit #4: trade value multiplier != 100 -> MULTIPLIER_MISMATCH
+PASS test_ingest_type_mismatch_rejected :: audit #4: right != the expected C/P -> TYPE_MISMATCH
+PASS test_ingest_validation_checklist_codes :: audit #4: one checklist, one reject code per rule (unit level)
+PASS test_exit_uses_entry_contract_ids :: the 15:50 exit must quote EXACTLY the entry contracts (audit #4)
+PASS test_mcp_direct_allowlist_refuses_non_read_tools :: mcp_direct: only the 3 read tools may be called, refused before any I/O
+PASS test_mcp_direct_config_parse_and_secret_never_printed :: mcp_direct: fake config parsed; token value never reaches any output
+PASS test_mcp_direct_config_and_auth_errors_exit_2 :: mcp_direct: missing server key / expired token -> exit 2, names only
+PASS test_mcp_direct_jsonrpc_message_shapes :: mcp_direct: initialize / notifications/initialized / tools/call shapes
+PASS test_mcp_direct_map_response_schema_matches_ingest :: mcp_direct: written map/response files satisfy collector --ingest
+PASS test_mcp_direct_error_code_mapping :: mcp_direct: documented exit codes 0/2/3/4 for every failure class
+
+SUMMARY: 56/56 passed, 0 failed
+ALL TESTS PASSED

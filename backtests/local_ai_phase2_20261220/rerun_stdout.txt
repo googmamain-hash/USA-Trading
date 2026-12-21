@@ -1,0 +1,60 @@
+ETF missing 2 2480
+base 1245 (np.float64(-1.578), np.float64(-2.947)) (np.float64(0.0), None)
+down 537 (np.float64(-0.111), np.float64(-0.124)) (np.float64(1.467), np.float64(2.114))
+opposite 144 (np.float64(-2.539), np.float64(-1.548)) (np.float64(-0.961), np.float64(-0.625))
+signal 261 (np.float64(0.66), np.float64(0.47)) (np.float64(2.238), np.float64(1.751))
+vs down (np.float64(0.771), np.float64(0.797)) win 0.513 dd 331.77 beta 0.12490382363174597
+base 1233 (np.float64(-1.734), np.float64(-3.02)) (np.float64(0.0), None)
+down 580 (np.float64(-0.556), np.float64(-0.675)) (np.float64(1.178), np.float64(1.919))
+opposite 141 (np.float64(-0.22), np.float64(-0.139)) (np.float64(1.514), np.float64(0.997))
+signal 296 (np.float64(-0.702), np.float64(-0.57)) (np.float64(1.032), np.float64(0.953))
+vs down (np.float64(-0.146), np.float64(-0.181)) win 0.5 dd 478.82 beta 0.15385127348918184
+base 2478 (np.float64(-1.656), np.float64(-4.213)) (np.float64(0.0), None)
+down 1117 (np.float64(-0.342), np.float64(-0.562)) (np.float64(1.314), np.float64(2.849))
+opposite 285 (np.float64(-1.392), np.float64(-1.211)) (np.float64(0.264), np.float64(0.243))
+signal 557 (np.float64(-0.064), np.float64(-0.069)) (np.float64(1.592), np.float64(1.913))
+vs down (np.float64(0.278), np.float64(0.446)) win 0.506 dd 509.68 beta 0.14051119186089173
+annual {2017: 56.0, 2018: -27.9, 2019: -106.2, 2020: 245.2, 2021: 5.1, 2022: -379.9, 2023: 94.5, 2024: -51.1, 2025: 226.4, 2026: -97.7}
+daily raw 1019 with floor 894
+AAPL 29 15 0
+AMD 170 28 0
+AMZN 48 28 0
+AVGO 69 20 1
+GOOGL 38 20 0
+META 75 28 0
+MSFT 23 15 1
+MU 125 23 0
+NVDA 108 17 0
+TSLA 155 22 0
+all inclusive
+9530 327 154.36288261836367 272.2488128788054 217.3474962318478
+14485 510 168.35165758897327 251.01858417932536 211.07999309213236
+24015 837 162.80041771931224 259.31283123396094 213.49954081583647
+base 9215 (np.float64(0.0), None) 152.47
+opposite 316 (np.float64(12.651), np.float64(1.613)) 165.12
+active 1209 (np.float64(49.551), np.float64(8.465)) 202.03
+signal 244 (np.float64(138.45), np.float64(11.02)) 290.92
+days 204 matched 244 212.16528461130235 (np.float64(78.759), np.float64(7.47)) 30m 144.42198479812436 272.7733302505744 IV median 21.075603485107422 44.387073516845696 26.81735610961914 no root 21 hedge 0.227539506
+lift vs active (np.float64(88.899), np.float64(8.203))
+symbol count and lift [('AAPL', 4, np.float64(202.7)), ('AMD', 61, np.float64(73.7)), ('AMZN', 5, np.float64(201.5)), ('AVGO', 9, np.float64(240.6)), ('GOOGL', 1, np.float64(8.0)), ('META', 14, np.float64(81.1)), ('MSFT', 2, np.float64(75.2)), ('MU', 31, np.float64(49.2)), ('NVDA', 43, np.float64(90.9)), ('TSLA', 74, np.float64(105.7))]
+base 14009 (np.float64(0.0), None) 166.37
+opposite 325 (np.float64(15.453), np.float64(1.44)) 181.82
+active 1466 (np.float64(40.31), np.float64(4.572)) 206.68
+signal 378 (np.float64(98.595), np.float64(9.071)) 264.97
+days 306 matched 378 225.21248163186914 (np.float64(39.753), np.float64(6.123)) 30m 161.10452819987154 248.2796414534779 IV median 41.17744064331055 68.18443679809572 59.48968505859375 no root 1 hedge 0.936566575
+lift vs active (np.float64(58.285), np.float64(9.29))
+symbol count and lift [('AAPL', 10, np.float64(75.5)), ('AMD', 81, np.float64(45.7)), ('AMZN', 15, np.float64(92.1)), ('AVGO', 39, np.float64(72.5)), ('GOOGL', 17, np.float64(31.2)), ('META', 33, np.float64(58.5)), ('MSFT', 5, np.float64(56.3)), ('MU', 71, np.float64(76.2)), ('NVDA', 48, np.float64(70.5)), ('TSLA', 59, np.float64(114.6))]
+base 23224 (np.float64(0.0), None) 160.86
+opposite 641 (np.float64(12.735), np.float64(1.9)) 173.59
+active 2675 (np.float64(43.72), np.float64(7.934)) 204.58
+signal 622 (np.float64(114.292), np.float64(13.928)) 275.15
+days 510 matched 622 220.09428858843137 (np.float64(55.054), np.float64(9.255)) 30m 154.48509840969325 257.8880981520174 IV median 34.16506576538086 60.7431983947754 47.25794982910156 no root 22 hedge 0.59858455
+lift vs active (np.float64(70.572), np.float64(12.234))
+symbol count and lift [('AAPL', 14, np.float64(112.3)), ('AMD', 142, np.float64(58.0)), ('AMZN', 20, np.float64(122.6)), ('AVGO', 48, np.float64(110.5)), ('GOOGL', 18, np.float64(33.2)), ('META', 47, np.float64(67.9)), ('MSFT', 7, np.float64(62.0)), ('MU', 102, np.float64(70.6)), ('NVDA', 91, np.float64(78.3)), ('TSLA', 133, np.float64(108.0))]
+annual {2017: 54, 2018: 68, 2019: 49, 2020: 73, 2021: 50, 2022: 46, 2023: 43, 2024: 66, 2025: 77, 2026: 96}
+past 236 305.6468301323352 284.7728634748151 286.53334148105375 247.84969215327567 (np.float64(38.684), np.float64(3.176))
+past 377 295.14057458592833 275.9821358168173 264.8859054150881 240.70886474143688 (np.float64(24.177), np.float64(3.307))
+past 613 299.185397275899 279.366494262637 273.21999173085953 243.45802505007302 (np.float64(29.762), np.float64(4.547))
+past 202 275.7820997124458 273.84777772435956 267.18197317514563 245.89052025396396 (np.float64(21.291), np.float64(2.234))
+past 335 266.67031654144756 264.592378530309 252.59579945146683 231.25479235355812 (np.float64(21.341), np.float64(3.203))
+past 537 270.0978401923631 268.073925340734 258.082591057022 236.76022445017264 (np.float64(21.322), np.float64(3.885))

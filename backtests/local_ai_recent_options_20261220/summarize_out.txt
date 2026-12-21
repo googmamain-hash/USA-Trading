@@ -1,0 +1,373 @@
+=== PER-STEM (54) ===
+                       stem    role      status  strike  checkpoints  endpoints  entry_580_present  exit_940_present  traded_min_C  traded_min_P  traded_min_both rejection
+ AAPL_2024-03-22_2024-04-05   event     PARTIAL  170.00            4          1                  1                 1           205           278              157      None
+ AAPL_2024-03-11_2024-03-22 control     PARTIAL  172.50            6          0                  1                 0           279           213              173      None
+ META_2024-07-08_2024-07-19   event     PARTIAL  535.00            5          1                  1                 1           277            96               78      None
+ META_2024-02-06_2024-02-16 control     PARTIAL  465.00            2          0                  1                 0           236            91               73      None
+ TSLA_2024-11-13_2024-11-22   event     PARTIAL  342.50            6          0                  1                 0           204           131               97      None
+ TSLA_2024-06-14_2024-06-21 control     PARTIAL  183.33            3          0                  1                 0           364           144              140      None
+ NVDA_2024-11-26_2024-12-06   event     PARTIAL  138.00            6          0                  1                 0           343           199              183      None
+ NVDA_2024-06-18_2024-06-28 control     PARTIAL  132.00           10          1                  1                 1           363           345              320      None
+  AMD_2024-12-10_2024-12-20   event     PARTIAL  130.00            6          0                  1                 0           325           252              215      None
+  AMD_2024-07-10_2024-07-19 control     PARTIAL  180.00           10          1                  1                 1           352           304              281      None
+ AVGO_2024-12-12_2024-12-20   event     PARTIAL  180.00            7          1                  1                 1           358           221              212      None
+ AVGO_2024-06-25_2024-07-05 control     PARTIAL 1590.00            1          0                  0                 0            88            53               19      None
+GOOGL_2024-12-12_2024-12-20   event     PARTIAL  195.00            2          0                  1                 0           333           130              123      None
+GOOGL_2024-02-05_2024-02-16 control     PARTIAL  145.00            3          0                  1                 0           295           107               93      None
+   MU_2024-12-17_2024-12-27   event     PARTIAL  109.00            0          0                  0                 0           135            40               21      None
+   MU_2024-06-24_2024-07-05 control     PARTIAL  142.00            1          0                  1                 0            81            19                7      None
+ META_2025-04-04_2025-04-11   event     PARTIAL  512.50            2          0                  0                 0           217           204              118      None
+ META_2024-08-08_2024-08-16 control     PARTIAL  497.50            1          0                  1                 0            82           121               40      None
+ AMZN_2025-05-13_2025-05-23   event     PARTIAL  212.50            7          0                  0                 1           291           199              157      None
+ AMZN_2024-12-18_2024-12-27 control     PARTIAL  230.00            5          1                  1                 1           320           157              138      None
+ AAPL_2025-08-07_2025-08-15   event     PARTIAL  220.00           12          1                  1                 1           389           343              342      None
+ AAPL_2024-09-09_2024-09-20 control     PARTIAL  220.00           10          1                  1                 1           377           348              339      None
+ TSLA_2025-09-15_2025-09-26   event     PARTIAL  420.00           11          0                  0                 1           375           310              297      None
+ TSLA_2024-12-17_2024-12-27 control     PARTIAL  467.50            4          0                  1                 0           284           219              181      None
+ NVDA_2025-10-29_2025-11-07   event     PARTIAL  210.00            8          1                  1                 1           389           308              308      None
+ NVDA_2024-12-23_2025-01-03 control     PARTIAL  138.00            7          1                  1                 1           355           244              222      None
+GOOGL_2025-11-25_2025-12-05   event     PARTIAL  325.00            4          0                  1                 0           331           148              133      None
+GOOGL_2025-03-04_2025-03-14 control     PARTIAL  167.50            3          0                  0                 0           137           132               50      None
+ AVGO_2025-12-16_2025-12-26   event     PARTIAL  345.00            4          1                  1                 1           254           112               89      None
+ AVGO_2025-01-08_2025-01-17 control     PARTIAL  230.00            1          0                  1                 0           170           118               69      None
+  AMD_2025-12-22_2026-01-02   event     PARTIAL  215.00            3          0                  1                 0           246           109               85      None
+  AMD_2025-01-27_2025-02-07 control     PARTIAL  116.00            2          0                  1                 0           139            95               57      None
+   MU_2025-12-22_2026-01-02   event     PARTIAL  270.00            0          0                  0                 0           182           128               76      None
+   MU_2025-08-25_2025-09-05 control     PARTIAL  117.00            0          0                  0                 0            29            32                4      None
+ AAPL_2026-09-11_2026-09-18   event     PARTIAL  335.00           11          0                  1                 0           381           327              321      None
+ AAPL_2026-06-12_2026-06-22 control     PARTIAL  292.50            0          0                  0                 0           116            47               18      None
+ AMZN_2026-11-05_2026-11-13   event     PARTIAL  270.00            1          0                  1                 0           299            62               53      None
+ AMZN_2026-01-30_2026-02-06 control     PARTIAL  242.50            3          0                  1                 0           217            99               65      None
+ MSFT_2026-11-05_2026-11-13   event     PARTIAL  555.00            1          0                  1                 0            84            47               22      None
+ MSFT_2026-09-24_2026-10-02 control     PARTIAL  495.00            2          0                  1                 0           175            67               44      None
+ NVDA_2026-11-11_2026-11-18   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+ NVDA_2026-06-10_2026-06-17 control     PARTIAL  207.50            3          0                  1                 0           167            62               40      None
+  AMD_2026-11-16_2026-11-23   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+  AMD_2026-07-20_2026-07-27 control     PARTIAL  520.00            0          0                  0                 0            44             5                2      None
+   MU_2026-11-24_2026-12-02   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+   MU_2026-11-18_2026-11-25 control NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+GOOGL_2026-12-01_2026-12-09   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+GOOGL_2026-05-20_2026-05-27 control     PARTIAL  390.00            0          0                  0                 0            87             4                2      None
+ TSLA_2026-12-08_2026-12-16   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+ TSLA_2026-11-13_2026-11-20 control     PARTIAL  390.00            8          0                  1                 0           362           292              265      None
+ AVGO_2026-12-14_2026-12-21   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+ AVGO_2026-02-04_2026-02-11 control     PARTIAL  317.50            0          0                  0                 0            13             7                0      None
+ META_2026-12-14_2026-12-21   event NO_LISTINGS     NaN            0          0                  0                 0             0             0                0      None
+ META_2026-08-03_2026-08-10 control     PARTIAL  575.00            0          0                  0                 0            17            30                2      None
+
+=== AGGREGATES ===
+{
+ "overall": {
+  "sessions": 54,
+  "entry_coverage_580": 33,
+  "exit_coverage_940": 13,
+  "both_endpoints": 11,
+  "full_13_checkpoint_sessions": 0,
+  "median_traded_minutes_both_legs": 74.5,
+  "median_traded_minutes_C": 211.0,
+  "median_traded_minutes_P": 110.5,
+  "status_counts": {
+   "PARTIAL": 46,
+   "NO_LISTINGS": 8
+  },
+  "rejections": {},
+  "pairs": 27,
+  "matched_pairs_both_dates_complete": 0,
+  "pairs_both_dates_both_endpoints": 2
+ },
+ "by_year": {
+  "2024": {
+   "sessions": 21,
+   "entry_coverage_580": 19,
+   "exit_coverage_940": 8,
+   "both_endpoints": 8,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 140.0,
+   "median_traded_minutes_C": 295.0,
+   "median_traded_minutes_P": 157.0,
+   "status_counts": {
+    "PARTIAL": 21
+   },
+   "rejections": {},
+   "pairs": 8,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "2025": {
+   "sessions": 13,
+   "entry_coverage_580": 7,
+   "exit_coverage_940": 5,
+   "both_endpoints": 3,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 89.0,
+   "median_traded_minutes_C": 246.0,
+   "median_traded_minutes_P": 132.0,
+   "status_counts": {
+    "PARTIAL": 13
+   },
+   "rejections": {},
+   "pairs": 9,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 2
+  },
+  "2026": {
+   "sessions": 20,
+   "entry_coverage_580": 7,
+   "exit_coverage_940": 0,
+   "both_endpoints": 0,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 2.0,
+   "median_traded_minutes_C": 30.5,
+   "median_traded_minutes_P": 6.0,
+   "status_counts": {
+    "PARTIAL": 12,
+    "NO_LISTINGS": 8
+   },
+   "rejections": {},
+   "pairs": 10,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  }
+ },
+ "by_symbol": {
+  "AAPL": {
+   "sessions": 6,
+   "entry_coverage_580": 5,
+   "exit_coverage_940": 3,
+   "both_endpoints": 3,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 247.0,
+   "median_traded_minutes_C": 328.0,
+   "median_traded_minutes_P": 302.5,
+   "status_counts": {
+    "PARTIAL": 6
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 1
+  },
+  "AMD": {
+   "sessions": 6,
+   "entry_coverage_580": 4,
+   "exit_coverage_940": 1,
+   "both_endpoints": 1,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 71.0,
+   "median_traded_minutes_C": 192.5,
+   "median_traded_minutes_P": 102.0,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "AMZN": {
+   "sessions": 4,
+   "entry_coverage_580": 3,
+   "exit_coverage_940": 2,
+   "both_endpoints": 1,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 101.5,
+   "median_traded_minutes_C": 295.0,
+   "median_traded_minutes_P": 128.0,
+   "status_counts": {
+    "PARTIAL": 4
+   },
+   "rejections": {},
+   "pairs": 2,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "AVGO": {
+   "sessions": 6,
+   "entry_coverage_580": 3,
+   "exit_coverage_940": 2,
+   "both_endpoints": 2,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 44.0,
+   "median_traded_minutes_C": 129.0,
+   "median_traded_minutes_P": 82.5,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "GOOGL": {
+   "sessions": 6,
+   "entry_coverage_580": 3,
+   "exit_coverage_940": 0,
+   "both_endpoints": 0,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 71.5,
+   "median_traded_minutes_C": 216.0,
+   "median_traded_minutes_P": 118.5,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "META": {
+   "sessions": 6,
+   "entry_coverage_580": 3,
+   "exit_coverage_940": 1,
+   "both_endpoints": 1,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 56.5,
+   "median_traded_minutes_C": 149.5,
+   "median_traded_minutes_P": 93.5,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "MSFT": {
+   "sessions": 2,
+   "entry_coverage_580": 2,
+   "exit_coverage_940": 0,
+   "both_endpoints": 0,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 33.0,
+   "median_traded_minutes_C": 129.5,
+   "median_traded_minutes_P": 57.0,
+   "status_counts": {
+    "PARTIAL": 2
+   },
+   "rejections": {},
+   "pairs": 1,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "MU": {
+   "sessions": 6,
+   "entry_coverage_580": 1,
+   "exit_coverage_940": 0,
+   "both_endpoints": 0,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 5.5,
+   "median_traded_minutes_C": 55.0,
+   "median_traded_minutes_P": 25.5,
+   "status_counts": {
+    "PARTIAL": 4,
+    "NO_LISTINGS": 2
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  },
+  "NVDA": {
+   "sessions": 6,
+   "entry_coverage_580": 5,
+   "exit_coverage_940": 3,
+   "both_endpoints": 3,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 202.5,
+   "median_traded_minutes_C": 349.0,
+   "median_traded_minutes_P": 221.5,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 1
+  },
+  "TSLA": {
+   "sessions": 6,
+   "entry_coverage_580": 4,
+   "exit_coverage_940": 1,
+   "both_endpoints": 0,
+   "full_13_checkpoint_sessions": 0,
+   "median_traded_minutes_both_legs": 160.5,
+   "median_traded_minutes_C": 323.0,
+   "median_traded_minutes_P": 181.5,
+   "status_counts": {
+    "PARTIAL": 5,
+    "NO_LISTINGS": 1
+   },
+   "rejections": {},
+   "pairs": 3,
+   "matched_pairs_both_dates_complete": 0,
+   "pairs_both_dates_both_endpoints": 0
+  }
+ },
+ "complete_pairs": 0,
+ "pairs_both_dates_both_endpoints": 2,
+ "missing_or_rejected": [
+  {
+   "stem": "NVDA_2026-11-11_2026-11-18",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "AMD_2026-11-16_2026-11-23",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "MU_2026-11-24_2026-12-02",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "MU_2026-11-18_2026-11-25",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "GOOGL_2026-12-01_2026-12-09",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "TSLA_2026-12-08_2026-12-16",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "AVGO_2026-12-14_2026-12-21",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  },
+  {
+   "stem": "META_2026-12-14_2026-12-21",
+   "status": "NO_LISTINGS",
+   "rejection": null,
+   "reason": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+  }
+ ],
+ "selection_reasons": {
+  "NVDA_2026-11-11_2026-11-18": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "AMD_2026-11-16_2026-11-23": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "MU_2026-11-24_2026-12-02": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "MU_2026-11-18_2026-11-25": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "GOOGL_2026-12-01_2026-12-09": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "TSLA_2026-12-08_2026-12-16": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "AVGO_2026-12-14_2026-12-21": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written",
+  "META_2026-12-14_2026-12-21": "no eligible contracts (expiry/multiplier/standard/listed_at_entry filter); empty bars written"
+ }
+}

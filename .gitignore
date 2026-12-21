@@ -1,0 +1,31 @@
+# secrets — never commit
+.env
+.env.*
+*.key
+
+# data, binaries, runtime
+data/
+logs/
+.tools/
+__pycache__/
+*.pyc
+*.parquet
+*.png
+*.jpg
+*.pdf
+*.zip
+
+# runtime state
+jobs/*_state.json
+jobs/scan_alerted.json
+jobs/paper_state.json
+ai_state/
+states/
+
+# heavy backtest artifacts (keep code + markdown reports)
+backtests/**/*.csv
+backtests/**/*.json
+backtests/**/*.jsonl
+backtests/**/*.parquet
+backtests/**/out/
+backtests/**/out_*/

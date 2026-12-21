@@ -1,0 +1,1 @@
+{'rows': 2292800, 'unique_dates': 253, 'bad_quotes': 271257, 'planned_sessions': 247, 'original_targets': 89, 'original': {'both_sides': 89, 'entry': 84, 'priced': 63, 'observed': 89}, 'fresh': {'both_sides': 247, 'entry': 227, 'priced': 135, 'observed': 247}}

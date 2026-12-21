@@ -1,0 +1,115 @@
+== schema ==
+contract_id: string
+symbol: string
+expiration: string
+strike: double
+type: string
+last: double
+mark: double
+bid: double
+bid_size: int64
+ask: double
+ask_size: int64
+volume: int64
+open_interest: int64
+date: string
+implied_volatility: double
+delta: double
+gamma: double
+theta: double
+vega: double
+rho: double
+in_the_money: int64
+-- schema metadata --
+pandas: '{"index_columns": [], "column_indexes": [], "columns": [{"name":' + 2473
+rows(pyarrow): 2292800
+columns: ['contract_id', 'symbol', 'expiration', 'strike', 'type', 'last', 'mark', 'bid', 'bid_size', 'ask', 'ask_size', 'volume', 'open_interest', 'date', 'implied_volatility', 'delta', 'gamma', 'theta', 'vega', 'rho', 'in_the_money']
+dtypes: {'contract_id': 'str', 'symbol': 'str', 'expiration': 'str', 'strike': 'float64', 'type': 'str', 'last': 'float64', 'mark': 'float64', 'bid': 'float64', 'bid_size': 'int64', 'ask': 'float64', 'ask_size': 'int64', 'volume': 'int64', 'open_interest': 'int64', 'date': 'str', 'implied_volatility': 'float64', 'delta': 'float64', 'gamma': 'float64', 'theta': 'float64', 'vega': 'float64', 'rho': 'float64', 'in_the_money': 'int64'}
+date range: 2024-01-02 -> 2024-12-31 | expirations: 2024-01-02 -> 2027-01-15
+symbols: ['SPY'] | types: {'call': 1146400, 'put': 1146400}
+unique dates: 253 | rows/date median/min/max: 9080 2 11316
+duplicate (date,expiration,strike,cp): 0
+== timestamps present: [] | sizes/volume/OI present: ['bid_size', 'ask_size', 'volume', 'open_interest']
+quote dates that are NOT NYSE sessions: 1 [Timestamp('2024-01-15 00:00:00')]
+2024 NYSE sessions in project calendar: 252
+expiration before date: 0 | expirations on weekend: 0
+expiration weekday counts (0=Mon): {0: 243064, 1: 229206, 2: 149732, 3: 239232, 4: 1431566}
+dates with <100 rows: {'2024-01-15': 2}
+== quote status: ok 2021543 | bad 271257
+bad reasons -> bid<=0 or NaN: 106797 | ask<bid: 0 | ask NaN: 0 | width>20% mid: 270909
+== sizes: bid_size>0 on ok quotes: 100.0 % | ask_size>0: 100.0 % | bid_size median 100.0 | volume>0: 47.6 % | OI>0: 78.38 %
+== dates.csv: n 247 | dates not session: 0 | exit != 5th next session: 0
+dates range: 2024-01-02 -> 2024-12-23
+spot anchor vs prior-session SPY close (underlying_daily_long): n 247 | max abs diff $ 3.01 | mean abs diff 0.0247
+== original.csv: n 178 | distinct dates 89 | dates range 2024-01-03 -> 2024-12-20
+   exit==5th next session: 178
+   rows per date: {2: 89} | cp: {'Call': 89, 'Put': 89}
+   front DTE days: {'min': 14.0, '50%': 14.0, 'max': 17.0} | back DTE: {'min': 28.0, '50%': 28.0, 'max': 32.0}
+   front weekday: {0: 6, 1: 6, 2: 52, 3: 6, 4: 108} | back weekday: {1: 4, 2: 4, 3: 8, 4: 162}
+   strike values gcd/step: 0.5 | min/max strike: 449.0 630.0
+   audit columns check: entry 171 priced 147 observed 178 | legs present: date_front 171 date_back 178 exit_front 155 exit_back 175
+== fresh: rows 494 | dates 247 | sides/date: {2: 247}
+   front DTE: 14 - 21 | back DTE: 28 - 35
+   spot range: 467.28 - 607.81 | OTM check (call>spot, put<spot): 494 / 494
+   audited: entry 465 priced 371 observed 494
+== five manual dates ==
+
+2024-01-03 -> exit 2024-01-10 (session? True); anchor spot 472.65
+  Call K=478.0 front=2024-01-17 (Wed, 14d) back=2024-01-31 (Wed, 28d) | OTM +1.13%
+  Put  K=469.0 front=2024-01-17 (Wed, 14d) back=2024-01-31 (Wed, 28d) | OTM +0.77%
+    entry front Call K=478.0 exp=2024-01-17: bid 0.99 ask 1.01 ok=True
+    entry front Put K=469.0 exp=2024-01-17: bid 3.74 ask 3.77 ok=True
+    entry back  Call K=478.0 exp=2024-01-31: bid 2.8 ask 2.82 ok=True
+    entry back  Put K=469.0 exp=2024-01-31: bid 5.44 ask 5.47 ok=True
+    exit  front Call K=478.0 exp=2024-01-17: bid 2.0 ask 2.02 ok=True
+    exit  front Put K=469.0 exp=2024-01-17: bid 0.46 ask 0.47 ok=True
+    exit  back  Call K=478.0 exp=2024-01-31: bid 4.75 ask 4.77 ok=True
+    exit  back  Put K=469.0 exp=2024-01-31: bid 1.94 ask 1.96 ok=True
+
+2024-06-28 -> exit 2024-07-08 (session? True); anchor spot 546.37
+  Call K=565.0 front=2024-07-12 (Fri, 14d) back=2024-07-26 (Fri, 28d) | OTM +3.41%
+  Put  K=533.0 front=2024-07-12 (Fri, 14d) back=2024-07-26 (Fri, 28d) | OTM +2.45%
+    entry front Call K=565.0 exp=2024-07-12: bid 0.1 ask 0.11 ok=True
+    entry front Put K=533.0 exp=2024-07-12: bid 1.04 ask 1.07 ok=True
+    entry back  Call K=565.0 exp=2024-07-26: bid 0.66 ask 0.67 ok=True
+    entry back  Put K=533.0 exp=2024-07-26: bid 2.28 ask 2.32 ok=True
+    exit  front Call K=565.0 exp=2024-07-12: bid 0.14 ask 0.15 ok=True
+    exit  front Put K=533.0 exp=2024-07-12: bid 0.05 ask 0.06 ok=True
+    exit  back  Call K=565.0 exp=2024-07-26: bid 1.55 ask 1.58 ok=True
+    exit  back  Put K=533.0 exp=2024-07-26: bid 0.53 ask 0.55 ok=True
+
+2024-03-13 -> exit 2024-03-20 (session? True); anchor spot 516.78
+  Put  K=506.0 front=2024-03-27 (Wed, 14d) back=2024-04-12 (Fri, 30d) | OTM +2.09%
+  Call K=526.0 front=2024-03-27 (Wed, 14d) back=2024-04-12 (Fri, 30d) | OTM +1.78%
+    entry front Put K=506.0 exp=2024-03-27: bid 1.61 ask 1.64 ok=True
+    entry front Call K=526.0 exp=2024-03-27: bid 1.03 ask 1.04 ok=True
+    entry back  Put K=506.0 exp=2024-04-12: bid 3.14 ask 3.17 ok=True
+    entry back  Call K=526.0 exp=2024-04-12: bid 3.01 ask 3.04 ok=True
+    exit  front Put K=506.0 exp=2024-03-27: bid 0.23 ask 0.24 ok=True
+    exit  front Call K=526.0 exp=2024-03-27: bid 1.12 ask 1.14 ok=True
+    exit  back  Put K=506.0 exp=2024-04-12: bid 1.4 ask 1.43 ok=True
+    exit  back  Call K=526.0 exp=2024-04-12: bid 4.24 ask 4.27 ok=True
+
+2024-05-22 -> exit 2024-05-30 (session? True); anchor spot 531.36
+  Put  K=519.0 front=2024-06-05 (Wed, 14d) back=2024-06-21 (Fri, 30d) | OTM +2.33%
+  Call K=540.0 front=2024-06-05 (Wed, 14d) back=2024-06-21 (Fri, 30d) | OTM +1.63%
+    entry front Put K=519.0 exp=2024-06-05: bid 0.93 ask 0.95 ok=True
+    entry front Call K=540.0 exp=2024-06-05: bid 0.73 ask 0.75 ok=True
+    entry back  Put K=519.0 exp=2024-06-21: bid 2.72 ask 2.74 ok=True
+    entry back  Call K=540.0 exp=2024-06-21: bid 2.52 ask 2.55 ok=True
+    exit  front Put K=519.0 exp=2024-06-05: bid 1.63 ask 1.66 ok=True
+    exit  front Call K=540.0 exp=2024-06-05: bid 0.02 ask 0.03 ok=False
+    exit  back  Put K=519.0 exp=2024-06-21: bid 4.97 ask 5.01 ok=True
+    exit  back  Call K=540.0 exp=2024-06-21: bid 0.64 ask 0.65 ok=True
+
+2024-12-20 -> exit 2024-12-30 (session? True); anchor spot 586.1
+  Call K=603.0 front=2025-01-03 (Fri, 14d) back=2025-01-17 (Fri, 28d) | OTM +2.88%
+  Put  K=579.0 front=2025-01-03 (Fri, 14d) back=2025-01-17 (Fri, 28d) | OTM +1.21%
+    entry front Call K=603.0 exp=2025-01-03: bid 1.51 ask 1.55 ok=True
+    entry front Put K=579.0 exp=2025-01-03: bid 2.92 ask 2.96 ok=True
+    entry back  Call K=603.0 exp=2025-01-17: bid 4.39 ask 4.43 ok=True
+    entry back  Put K=579.0 exp=2025-01-17: bid 5.25 ask 5.29 ok=True
+    exit  front Call K=603.0 exp=2025-01-03: bid 0.15 ask 0.16 ok=True
+    exit  front Put K=579.0 exp=2025-01-03: bid 0.93 ask 0.96 ok=True
+    exit  back  Call K=603.0 exp=2025-01-17: bid 1.73 ask 1.76 ok=True
+    exit  back  Put K=579.0 exp=2025-01-17: bid 3.94 ask 3.99 ok=True

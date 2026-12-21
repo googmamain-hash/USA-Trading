@@ -1,0 +1,41 @@
+== ANNUAL SUMMARY ==
+ year    rows  windows  both_sides  entry  priced  observed  missing_anchor  entry_and_prior
+ 2020 2346116      248         247    239     213       246               0              231
+ 2021 2555800      247         247    245     174       247               0              228
+ 2022 2252820      246         244    243     195       244               2              224
+ 2023 1943946      245         245    242     169       245               0               68
+ 2024 2292800      247         247    227     135       247               0               63
+ 2025 2320196      245         235    223     139       230               0               58
+
+== WINDOWS ==
+2020: n=248 date 2020-01-02..2020-12-23 | spot NaN: 0 | prev!=same-year: 1
+2021: n=247 date 2021-01-04..2021-12-23 | spot NaN: 0 | prev!=same-year: 1
+2022: n=246 date 2022-01-03..2022-12-22 | spot NaN: 2 | prev!=same-year: 1
+2023: n=245 date 2023-01-03..2023-12-21 | spot NaN: 0 | prev!=same-year: 1
+2024: n=247 date 2024-01-02..2024-12-23 | spot NaN: 0 | prev!=same-year: 1
+2025: n=245 date 2025-01-02..2025-12-23 | spot NaN: 0 | prev!=same-year: 1
+
+== PER-YEAR COVERAGE DIAGNOSTICS ==
+2020 {'year': 2020, 'cov_dates': 247, 'windows': 248, 'no_selection_dates': 1, 'sel_dates_missing': [Timestamp('2020-06-23 00:00:00')], 'observed_false_rows': 2, 'obs_false_dates': 1, 'na_dates': {'c': 0, 'c2': 0, 'x': 2, 'x2': 2}, 'prev_valid_dates': 239, 'prev_valid_legs': 483, 'sizeok_entry': 494, 'entry_legs': 494, 'sizeok_all8': 485, 'cp_counts': {'Call': 247, 'Put': 247}}
+2021 {'year': 2021, 'cov_dates': 247, 'windows': 247, 'no_selection_dates': 0, 'sel_dates_missing': [], 'observed_false_rows': 0, 'obs_false_dates': 0, 'na_dates': {'c': 0, 'c2': 0, 'x': 0, 'x2': 0}, 'prev_valid_dates': 230, 'prev_valid_legs': 474, 'sizeok_entry': 494, 'entry_legs': 494, 'sizeok_all8': 492, 'cp_counts': {'Call': 247, 'Put': 247}}
+2022 {'year': 2022, 'cov_dates': 244, 'windows': 246, 'no_selection_dates': 2, 'sel_dates_missing': [Timestamp('2022-08-02 00:00:00'), Timestamp('2022-09-20 00:00:00')], 'observed_false_rows': 0, 'obs_false_dates': 0, 'na_dates': {'c': 0, 'c2': 0, 'x': 0, 'x2': 0}, 'prev_valid_dates': 225, 'prev_valid_legs': 462, 'sizeok_entry': 488, 'entry_legs': 488, 'sizeok_all8': 487, 'cp_counts': {'Call': 244, 'Put': 244}}
+2023 {'year': 2023, 'cov_dates': 245, 'windows': 245, 'no_selection_dates': 0, 'sel_dates_missing': [], 'observed_false_rows': 0, 'obs_false_dates': 0, 'na_dates': {'c': 0, 'c2': 0, 'x': 0, 'x2': 0}, 'prev_valid_dates': 69, 'prev_valid_legs': 141, 'sizeok_entry': 490, 'entry_legs': 490, 'sizeok_all8': 478, 'cp_counts': {'Call': 245, 'Put': 245}}
+2024 {'year': 2024, 'cov_dates': 247, 'windows': 247, 'no_selection_dates': 0, 'sel_dates_missing': [], 'observed_false_rows': 0, 'obs_false_dates': 0, 'na_dates': {'c': 0, 'c2': 0, 'x': 0, 'x2': 0}, 'prev_valid_dates': 64, 'prev_valid_legs': 130, 'sizeok_entry': 494, 'entry_legs': 494, 'sizeok_all8': 484, 'cp_counts': {'Call': 247, 'Put': 247}}
+2025 {'year': 2025, 'cov_dates': 238, 'windows': 245, 'no_selection_dates': 7, 'sel_dates_missing': [Timestamp('2025-12-15 00:00:00'), Timestamp('2025-12-16 00:00:00'), Timestamp('2025-12-17 00:00:00'), Timestamp('2025-12-18 00:00:00'), Timestamp('2025-12-19 00:00:00'), Timestamp('2025-12-22 00:00:00')], 'observed_false_rows': 10, 'obs_false_dates': 5, 'na_dates': {'c': 0, 'c2': 0, 'x': 10, 'x2': 10}, 'prev_valid_dates': 60, 'prev_valid_legs': 122, 'sizeok_entry': 470, 'entry_legs': 473, 'sizeok_all8': 449, 'cp_counts': {'Put': 237, 'Call': 236}}
+
+== QUOTE QUALITY PER FILE ==
+ year    rows  dates      first       last  ok_pct  bid_le0_pct  askltbid  wide_pct  sizes_ok_pct  size_med  vol_pos_pct  oi_pos_pct  dups  rows_per_day_med  rows_per_day_min  expir_before_date  expir_max  last_nan  mark_nan
+ 2020 2346116    252 2020-01-02 2020-12-31    88.7          4.3         0      11.3         100.0     100.0         47.6        80.6     0              9249              7236                  0 2023-12-15         0         0
+ 2021 2555800    252 2021-01-04 2021-12-31    87.9          4.8      1540      12.1         100.0      58.0         43.8        77.2     0             10237              8648                  0 2024-12-20         0         0
+ 2022 2252820    251 2022-01-03 2022-12-30    84.1          6.8        45      15.9         100.0      50.0         52.1        76.8     0              9062              6938                  0 2025-12-19         0         0
+ 2023 1943946    250 2023-01-03 2023-12-29    80.3          8.8         0      19.7         100.0     100.0         50.4        73.3     0              7840              6404                  0 2026-12-18         0         0
+ 2024 2292800    253 2024-01-02 2024-12-31    88.2          4.7         0      11.8         100.0     100.0         47.6        78.4     0              9080                 2                  0 2027-01-15         0         0
+ 2025 2320196    238 2025-01-02 2025-12-12    88.7          5.1         0      11.3         100.0      59.0         51.1        78.0     0              9656              8302                  0 2028-06-16         0         0
+
+== HOLIDAY-DATED ROWS (dates not NYSE sessions) ==
+2020 non-session dates: [('2020-06-19',)]
+2021 non-session dates: [('2021-06-18',), ('2021-12-31',)]
+2022 non-session dates: []
+2023 non-session dates: []
+2024 non-session dates: [('2024-01-15',)]
+2025 non-session dates: []

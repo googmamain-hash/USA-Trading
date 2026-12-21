@@ -1,0 +1,2 @@
+Verified release times, dates and 643 basket returns
+Synthetic contract-matching checks passed: full, missing, substituted, crossed

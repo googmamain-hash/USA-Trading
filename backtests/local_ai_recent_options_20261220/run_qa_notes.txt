@@ -1,0 +1,47 @@
+RECENT-OPTIONS PILOT RUN NOTES (local_ai_recent_options_20261220)
+Recorded 2026-12-20 (Asia/Kolkata session; build timestamps UTC).
+
+COPY EQUALITY
+- pilot.csv is a byte-identical copy of
+  C:\Users\HOME\Documents\Codex\2026-12-20\new-chat-2\pilot_review\recent.csv
+  sha256 both = 8055ef7606b9952de42dd439350b2a336dfcb42f665733bfef1965d3f50ad3b8
+  Content never modified (verified again at end of run).
+- pilot_check.py is a byte-identical, UNMODIFIED copy of
+  C:\USA Trading\backtests\local_ai_phase3_20261220\pilot_check.py
+  sha256 both = fe0a8ca1bcd57489e7e3ba12c52187615ab90bd5f8840d890c9dd3745a97a0ae
+- Nothing else was copied from the phase3 dir. Nothing was written to
+  jobs/, data/, docs/, or the phase3 dir.
+
+QUOTA (/v3/usage)
+- Before: rows used_today 11,813,962 / 12,500,000; weekly 920,798,816 /
+  13,421,772,800 bytes; 60 calls/min; 50 Mbit/s.
+- After:  rows used_today 11,981,034 / 12,500,000 (+167,072);
+  weekly 926,000,865 bytes (+5,202,049); resets_in_seconds 37,536 (~10.4 h).
+- Provider calls this session ~242 (build 209 incl. two smoke runs,
+  inventory 13, follow-ups 3, ad-hoc probes 14, usage reads 3).
+  Scripted calls throttled >=1.1 s; no 429 observed.
+
+BUILDER
+- build_pilot.py (adapted from the proven phase3 build_pilot_inputs.py flow,
+  read-only against data/lse_client._request, X-API-Key never printed,
+  no `format` param): per stem spot.parquet (us_stocks 1m, adjusted=false,
+  day-1..day+1, all rows kept), contracts.csv (paged /v3/pairs full listing),
+  reject checks, then bars.parquet for ONLY the two selected OSI legs.
+- Rejection codes implemented: IDENTITY_CONFLICT (provider underlying
+  symbol/id/products or OSI roots != pilot symbol) and NO_BRACKET (eligible
+  strike range does not bracket the 09:40 ET unadjusted spot open).
+  Neither fired: 0 identity conflicts, 0 bracket rejections across 54 stems.
+- 8 stems ended NO_LISTINGS (pilot_check's own status): the provider
+  returns listed_date=null for 100% of contracts in those listings
+  (NVDA 2026-11-18, TSLA 2026-12-16, META 2026-12-21, MU 2026-11-25 and
+  4 more expiring 2026-11-23..2026-12-21), so listed_at_entry=0 for every
+  contract under the brief's formula (1 if listed_date <= entry day).
+  No listing data was invented; contracts.csv + provenance written,
+  empty bars.parquet written so pilot_check reports NO_LISTINGS rather
+  than INPUT_MISSING.
+
+CHECKER
+- pilot_check.py run unmodified in this dir; stdout captured in
+  pilot_check_stdout.txt; pilot_status.csv regenerated:
+  PARTIAL 46, NO_LISTINGS 8 (0 COMPLETE_CANDIDATES, 0 INPUT_MISSING,
+  0 SPOT_INCOMPLETE, 0 BAD_PAIR).

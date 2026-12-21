@@ -1,0 +1,1 @@
+Freeze before extraction. Repeat #2 unaltered on sorted sp100_daily symbols excluding original ten and GOOG (same issuer), every third starting at index zero. Keep missing symbols missing. Shared dates, fresh issuers, current membership bias. Primary dollar net and lift. No other arms.

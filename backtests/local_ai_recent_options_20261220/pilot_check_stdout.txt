@@ -1,0 +1,4 @@
+status
+PARTIAL        46
+NO_LISTINGS     8
+Name: count, dtype: int64

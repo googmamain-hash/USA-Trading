@@ -1,0 +1,153 @@
+COMBINED PORTFOLIO RISK — TEXT SUMMARY
+generated (UTC): 2026-12-20T15:53:21Z
+combined window: 2016-12-16 (anchor) .. 2026-12-16   |   PEAD full window: 2015-01-07 .. 2026-12-16
+allocation: $1,000,000 = $500,000 LAST30 + $500,000 PEAD (primary); alt 70/30 sensitivity
+
+== REPRODUCTION ==
+LAST30  rebuilt n=13393 mean +0.1388% t +9.94 | reported n=13393 mean +0.139% t 9.94
+PEAD P5 close                 n= 11856 excess +0.074% t +1.93 | raw +0.413% t +9.74
+PEAD P10 close                n= 11856 excess +0.123% t +2.42 | raw +0.733% t +12.98
+PEAD P10 open                 n= 11856 excess +0.056% t +1.11 | raw +0.666% t +11.96
+PEAD P20 close                n= 11848 excess +0.323% t +4.60 | raw +1.378% t +17.00
+PEAD P10_STRONG react>=2%     n=  7884 excess +0.223% t +3.38 | raw +0.816% t +11.14
+PEAD N10 react<0 (short)      n= 10918 excess -0.035% t -0.63 | raw +0.722% t +11.83
+
+== METRICS ==
+metric                                              LAST30              PEAD(full)            PEAD(window)          COMBINED 50/50                 SPY B&H
+start / end                         2016-12-16..2026-12-16  2015-01-07..2026-12-16  2016-12-16..2026-12-16  2016-12-16..2026-12-16  2016-12-16..2026-12-16
+starting capital $                                 500,000                 500,000                 500,000               1,000,000               1,000,000
+ending equity $                                  4,902,712               3,040,528               1,973,464               6,876,176               3,093,450
+total P&L $                                      4,402,712               2,540,528               1,473,464               5,876,176               2,093,450
+total return %                                     +880.54                 +508.11                 +294.69                 +587.62                 +209.34
+CAGR %                                              +25.65                  +16.32                  +14.72                  +21.27                  +11.96
+ann vol %                                            19.66                   21.31                   22.27                   16.54                   18.26
+Sharpe                                               +1.26                   +0.82                   +0.73                   +1.25                   +0.71
+max DD %                                            -23.51                  -41.22                  -41.22                  -26.08                  -34.10
+max DD $                                          -424,653                -622,330                -403,925                -451,237                -512,753
+max DD peak date                                2022-01-04              2019-12-12              2019-12-12              2019-11-27              2020-02-19
+max DD trough date                              2023-04-25              2020-03-18              2020-03-18              2020-03-12              2020-03-23
+worst day $                                       -469,880                -335,061                -217,472                -465,197                -150,240
+worst day date                                  2026-02-04              2026-07-01              2026-07-01              2026-02-04              2026-11-05
+worst day %                                         -11.30                  -10.58                  -10.58                   -7.17                   -4.41
+% positive days                                       51.2                    54.2                    53.7                    56.6                    54.8
+DD episodes                       126 (recovered 125, open 1)173 (recovered 172, open 1)129 (recovered 128, open 1)150 (recovered 149, open 1)172 (recovered 171, open 1)
+median trough->recovery td                             2.0                     2.0                     2.0                     2.0                     2.0
+max trough->recovery td                                288                     186                     186                     291                     318
+max underwater td                                      615                     300                     300                     487                     513
+% positive months                                     69.4                    62.5                    60.3                    67.8                    66.1
+
+== SENSITIVITIES (combined, same window) ==
+COMBINED 50/50                                       total +587.62%  CAGR +21.27%  vol 16.54%  Sharpe +1.25  maxDD -26.08% ($ -451,237)  worst day -7.17% on 2026-02-04  worst $ -465,197
+COMBINED 70/30                                       total +704.79%  CAGR +23.19%  vol 16.98%  Sharpe +1.32  maxDD -22.19% ($ -729,360)  worst day -9.07% on 2026-02-04  worst $ -655,023
+COMBINED 50/50 with PEAD P10 react>0 arm             total +567.22%  CAGR +20.90%  vol 16.35%  Sharpe +1.25  maxDD -23.25% ($ -395,744)  worst day -7.55% on 2026-02-04  worst $ -459,005
+COMBINED 50/50 with LAST30 25%-per-name cap          total +441.13%  CAGR +18.40%  vol 15.26%  Sharpe +1.19  maxDD -27.51% ($ -461,033)  worst day -6.32% on 2026-02-04  worst $ -340,099
+
+== EXPOSURE / CAPITAL ==
+max_concurrent_names_close                 137
+max_concurrent_names_close_date            2026-11-09
+mean_concurrent_names_close                31.96
+max_last30_names                           11
+max_pead_names                             128
+max_pead_names_date                        2023-11-06
+days_both_active_overnight                 2188
+days_both_pnl                              2188
+days_last30_only_overnight                 44
+days_pead_only_overnight                   275
+days_neither                               6
+days_total                                 2513
+peak_gross_usd                             6980526.16
+peak_gross_date                            2026-12-03
+peak_gross_pct_equity                      100.0
+max_last30_notional_usd                    4912961.04
+max_pead_notional_usd                      2404189.81
+max_single_name_last30_usd                 4743596.97
+max_single_name_pead_usd                   2314749.39
+max_single_name_share_of_combined          69.64
+nights_last30_n_eq_1                       249
+nights_last30_n_le_2                       473
+nights_last30_active                       2232
+days_pead_n_eq_1                           107
+days_pead_n_le_3                           348
+min_pead_names_when_active                 1
+days_both_sleeves_negative                 548
+days_both_sleeves_positive                 824
+mean_last30_notional_usd_when_active       1605031.57
+mean_pead_notional_usd_when_active         1217604.4
+mean_pead_names_when_active                27.2
+median_pead_names_when_active              12.0
+p95_pead_names_when_active                 93.90000000000009
+
+== CORRELATION ==
+pearson_pnl_last30_vs_pead                 0.1818
+spearman_pnl_last30_vs_pead                0.2552
+pearson_ret_last30_vs_pead                 0.249
+spearman_ret_last30_vs_pead                0.2794
+both_pnl_days                              2188
+pearson_pnl_both_active                    0.2005
+spearman_pnl_both_active                   0.2739
+pearson_ret_both_active                    0.2925
+pearson_last30_vs_spy_close                0.363
+spearman_last30_vs_spy_close               0.41
+pearson_pead_vs_spy_close                  0.79
+spearman_pead_vs_spy_close                 0.7269
+pearson_combined_vs_spy_close              0.7234
+pearson_last30_vs_spy_overnight            0.5629
+pearson_pead_vs_spy_overnight              0.5466
+pearson_combined_vs_spy_overnight          0.7125
+last30_beta_to_spy_close                   0.391
+pead_beta_to_spy_close                     0.963
+combined_beta_to_spy_close                 0.655
+
+== ALPHA DIAGNOSTIC (combined window) ==
+pead_mean_daily_ret_pct                    0.0646
+spy_mean_daily_ret_pct_same_window         0.0516
+pead_minus_spy_daily_pct                   0.013
+pead_ann_excess_vs_spy_pct                 3.27
+last30_mean_daily_ret_pct                  0.0987
+last30_ann_excess_naive_pct                11.86
+
+== MONTHLY RETURNS — COMBINED 50/50 (%) ==
+       Jan    Feb   Mar    Apr   May    Jun   Jul   Aug    Sep    Oct    Nov   Dec    Year
+2016   NaN    NaN   NaN    NaN   NaN    NaN   NaN   NaN    NaN    NaN    NaN -0.11   -0.11
+2017  2.34   1.73  2.12   2.51  4.34   5.98 -2.85 -0.21   0.62   2.20   1.93 -0.22   22.21
+2018  6.90  -1.31 -0.69   0.15  0.97   2.17 -7.86  2.45   1.52  -0.25   0.49 -2.72    1.16
+2019  2.27   2.16  2.50   1.46 -4.08  11.91  4.28  1.88   6.58   1.23   4.29 -0.86   38.25
+2020 -6.14 -10.37  1.32   8.62  5.53   2.66  3.84  7.01  -3.12   2.29  14.67  5.13   33.16
+2021  1.66   3.14  3.80   6.00 -0.10   4.42  4.17  1.83  -2.56   3.15   0.13  3.35   32.78
+2022 -1.30  -7.82  4.55  -1.33  0.80  -7.34  4.42 -5.30  -6.80   1.52   6.06 -4.56  -16.99
+2023  5.93  -3.34  4.19  -0.95  0.22   5.23  2.92  0.42  -1.07  -0.55   7.38  2.29   24.45
+2024 -0.26   4.91  3.84   1.43  4.61   4.34  7.52 -1.50  -2.20   2.83   8.79 -0.36   38.87
+2025  5.81  -2.41  0.73 -11.96  5.05   6.12  1.77  1.67  13.68  12.44   2.11  2.50   41.32
+2026  5.57  -6.79 -4.41   0.00  1.12  -2.60 -2.36  2.26  -1.76   5.00  18.88 -0.95   12.36
+ALL    NaN    NaN   NaN    NaN   NaN    NaN   NaN   NaN    NaN    NaN    NaN   NaN  587.62
+
+== MONTHLY RETURNS — LAST30 (%) ==
+        Jan    Feb    Mar    Apr   May    Jun    Jul   Aug    Sep    Oct    Nov   Dec    Year
+2016    NaN    NaN    NaN    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN  0.96    0.96
+2017   0.58   0.76   2.77   3.30  4.58  10.38  -3.55  1.11   1.60   3.15  -0.58  1.53   28.11
+2018   4.67   1.17  -0.47   4.15 -2.48  -0.59 -19.40  2.51  -0.59   1.11  -1.59  4.30   -9.28
+2019  -2.41   0.47   4.34  -2.79 -4.79  12.50   1.48  5.97   3.50   3.57   4.07  0.65   28.62
+2020  -2.51 -13.49  22.10  10.10  5.12   5.42   6.00  8.59  -3.34   4.75   9.56  5.16   68.71
+2021   9.21   0.12   3.46  10.33 -2.96   4.77   3.24  1.43  -2.53   0.67   3.94  3.22   39.89
+2022   0.96 -13.59   5.88  -1.71  0.05  -4.08   4.57 -4.68  -4.33  -3.06   5.91 -5.17  -19.11
+2023   2.63  -3.74   3.61  -1.92  1.31   1.60   3.47  1.76  -0.87  -2.43   4.34 -0.67    9.07
+2024  -1.11   4.28   0.15   2.87  4.22   5.56  10.88 -4.66   2.63   6.73   6.25  5.20   51.28
+2025  13.22  -1.19  -1.30 -16.09  5.94   5.44   5.21  1.13  19.31  23.27   3.69  1.74   70.87
+2026   2.80 -13.30  -1.75  -0.94  0.30   2.29   2.28  1.91  -1.24   1.57  28.81  0.70   20.71
+ALL     NaN    NaN    NaN    NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN  880.54
+
+== MONTHLY RETURNS — PEAD full history (%) ==
+        Jan   Feb    Mar   Apr   May    Jun    Jul   Aug    Sep    Oct    Nov   Dec    Year
+2015   3.56  6.63  -0.20  0.40  0.47   4.24   3.43 -6.30  -1.00   8.05   3.80 -1.16   23.27
+2016   0.44  3.53   5.51  0.11  5.29   3.85   3.93  0.35  -2.86  -1.80   4.44 -1.04   23.50
+2017   4.15  2.69   1.49  1.75  4.10   1.59  -2.09 -1.63  -0.45   1.13   4.80 -2.12   16.17
+2018   9.40 -3.98  -0.95 -4.42  5.26   5.35   4.69  2.41   3.29  -1.34   2.21 -8.30   12.91
+2019   6.50  3.57   1.03  5.00 -3.54  11.47   6.43 -1.10   9.00  -0.51   4.46 -2.02   46.98
+2020  -9.01 -7.73 -15.22  6.93  6.01  -0.58   1.16  4.96  -2.81  -0.99  21.91  5.08    4.99
+2021  -7.96  7.71   4.27 -0.03  4.30   3.93   5.52  2.38  -2.61   6.63  -4.90  3.54   23.73
+2022  -4.55  0.96   2.81 -0.83  1.80 -11.59   4.22 -6.18 -10.39   8.58   6.26 -3.73  -13.93
+2023  10.38 -2.84   4.91  0.25 -1.09   9.72   2.28 -1.13  -1.32   1.69  10.85  5.48   45.26
+2024   0.59  5.54   7.48  0.10  4.98   3.20   4.30  1.72  -6.82  -1.29  11.69 -6.38   26.27
+2025  -3.20 -4.14   3.72 -6.20  3.93   6.98  -2.54  2.40   6.14  -3.84  -0.94  4.03    5.36
+2026  11.02  5.11  -8.42  1.53  2.43 -10.17 -10.52  2.96  -2.79  11.93   0.67 -4.83   -4.11
+ALL     NaN   NaN    NaN   NaN   NaN    NaN    NaN   NaN    NaN    NaN    NaN   NaN  508.11
