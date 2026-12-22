@@ -57,14 +57,17 @@ def bars_for(sym: str, day: str) -> pd.DataFrame | None:
         pass
     try:
         import yfinance as yf  # noqa: PLC0415
-        d = yf.download(sym, period="1d", interval="1m", progress=False, auto_adjust=False)
-        if d is None or len(d) < 300:
+        raw = yf.download(sym, period="1d", interval="1m", progress=False, auto_adjust=False)
+        if raw is None or len(raw) < 300:
             return None
-        d = d.reset_index()
-        col = "Datetime" if "Datetime" in d.columns else d.columns[0]
-        d["et"] = pd.to_datetime(d[col]).dt.tz_convert(ET)
-        d = d.rename(columns={"Close": "close"})
-        return d
+        if isinstance(raw.columns, pd.MultiIndex):
+            raw = raw.copy()
+            raw.columns = raw.columns.get_level_values(0)
+        raw = raw.reset_index()
+        tcol = "Datetime" if "Datetime" in raw.columns else ("Date" if "Date" in raw.columns else raw.columns[0])
+        et = pd.to_datetime(raw[tcol])
+        et = et.dt.tz_localize(ET) if et.dt.tz is None else et.dt.tz_convert(ET)
+        return pd.DataFrame({"et": et, "close": pd.to_numeric(raw["Close"], errors="coerce")})
     except Exception:  # noqa: BLE001
         return None
 

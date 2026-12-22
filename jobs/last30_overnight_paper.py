@@ -79,83 +79,126 @@ def fetch(sym, dfrom, dto):
     return d.sort_values("et").reset_index(drop=True)
 
 
-def main():
-    st = load_state()
-    new_signals = []
-    now_et = datetime.now(ET)
-    dfrom = (now_et - timedelta(days=8)).strftime("%Y-%m-%d")
-    dto = now_et.strftime("%Y-%m-%d")
+
+from zoneinfo import ZoneInfo
+from datetime import date
+import subprocess, math, tempfile, msvcrt, importlib.util
+ET=ZoneInfo('America/New_York')
+_spec=importlib.util.spec_from_file_location('_us_session',HERE/'jobs/paper_watch/books.py')
+_sessions=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_sessions)
+
+def bounded_fetch(sym, start, end):
+    # Run the existing single-provider request in a disposable child with a hard deadline.
+    with tempfile.TemporaryDirectory() as folder:
+        dst=Path(folder)/'bars.parquet'
+        r=subprocess.run([sys.executable,'-B',str(Path(__file__).resolve()),'--bars',sym,start,end,str(dst)],
+                         capture_output=True,timeout=75)
+        if r.returncode==42:raise RuntimeError('Provider quota or rate limit. No partial batch committed.')
+        if r.returncode:raise RuntimeError('Data worker failed for '+sym)
+        return pd.read_parquet(dst)
+
+def exact(d, day, slot, field):
+    target=datetime.fromisoformat(day).replace(hour=(570+slot)//60,minute=(570+slot)%60,tzinfo=ET)
+    rows=d.loc[d.et==target,field]
+    if len(rows)!=1:return None
+    x=float(rows.iloc[0])
+    return x if math.isfinite(x) and x>0 else None
+
+def atomic(path,value):
+    with tempfile.NamedTemporaryFile('w',dir=path.parent,delete=False,encoding='utf8') as f:
+        json.dump(value,f,indent=1,allow_nan=False)
+        f.flush()
+        _os.fsync(f.fileno())
+    try:_os.replace(f.name,path)
+    finally:Path(f.name).unlink(missing_ok=True)
+
+def run_batch():
+    now_et=datetime.now(ET)
+    day=now_et.date()
+    if not _sessions.close(day) or now_et.hour<16:return
+    last=str(day)
+    pending_file=STATE.with_suffix('.transaction')
+    def commit(batch):
+        ledger=LEDGER.read_text(encoding='utf8') if LEDGER.exists() else ''
+        existing={}
+        for line in ledger.splitlines():
+            if line.strip():
+                row=json.loads(line)
+                k=(row['symbol'],row['date'],row['status'])
+                if k in existing:raise ValueError('Duplicate ledger key')
+                existing[k]=row
+        additions=[]
+        for rec in batch['events']:
+            k=(rec['symbol'],rec['date'],rec['status'])
+            if k in existing:
+                if existing[k]!=rec:raise ValueError('Ledger conflict')
+                continue
+            additions.append(json.dumps(rec,allow_nan=False))
+            existing[k]=rec
+        if additions:
+            with tempfile.NamedTemporaryFile('w',dir=LEDGER.parent,delete=False,encoding='utf8') as fh:
+                fh.write(ledger.rstrip()+'\n' if ledger.strip() else '')
+                fh.write('\n'.join(additions)+'\n')
+                fh.flush()
+                _os.fsync(fh.fileno())
+            try:_os.replace(fh.name,LEDGER)
+            finally:Path(fh.name).unlink(missing_ok=True)
+        atomic(STATE,batch['state'])
+        pending_file.unlink(missing_ok=True)
+    if pending_file.exists():commit(json.loads(pending_file.read_text()))
+    st=load_state()
+    events=[]
+    signals=[]
+    missing=[]
     for sym in SYMS:
-        try:
-            d = fetch(sym, dfrom, dto)
-        except Exception as err:
-            print("fetch ERR", sym, repr(err)[:150])
+        d=bounded_fetch(sym,str(day-timedelta(days=8)),last)
+        for p in list(st['pending']):
+            if p['symbol']!=sym:continue
+            nd=_sessions.following(date.fromisoformat(p['date']))
+            if nd>day:continue
+            opening=exact(d,str(nd),0,'open')
+            if opening is None:
+                missing.append(sym+' '+str(nd)+' open')
+                continue
+            rec=dict(p,settle_date=str(nd),exit_open=round(opening,4),
+                     pnl_pct=round((opening/p['entry_close']-1-COST)*100,4),status='closed')
+            events.append(rec)
+            st['done'].append(rec)
+            st['pending'].remove(p)
+        if _sessions.close(day)!=960:continue
+        a=exact(d,last,359,'close')
+        b=exact(d,last,389,'close')
+        if a is None or b is None:
+            missing.append(sym+' closing bars')
             continue
-        if d.empty:
-            print(sym, "empty"); continue
-        P = d.pivot_table(index="date", columns="idx", values="close", aggfunc="last").reindex(columns=range(390)).ffill(axis=1)
-        O = d.groupby("date")["open"].first()
-        dates = list(P.index)
-        last = dates[-1]
+        r30=b/a-1
+        if r30<0 and not any(p['symbol']==sym and p['date']==last for p in st['pending']+st['done']):
+            signals.append(dict(symbol=sym,date=last,r30=round(r30*100,4),entry_close=round(b,4),
+                             status='pending',deep=bool(r30<=-.005),abs_r30=round(abs(r30)*100,3)))
+    if missing:raise RuntimeError('Batch not committed. Missing exact data: '+', '.join(missing))
+    n=len(signals)
+    for x in signals:
+        x.update(n_signals=n,guard='BROAD NIGHT' if n>=8 else 'SINGLE NAME' if n==1 else 'NORMAL')
+    st['pending'].extend(signals)
+    st['done']=st['done'][-200:]
+    if not events and not signals:
+        print('No new paper events')
+        return
+    batch=dict(events=events+signals,state=st)
+    atomic(pending_file,batch)
+    commit(batch)
+    for rec in events:
+        notify('LAST30 PAPER CLOSE '+rec['symbol']+' '+rec['date']+' -> '+rec['settle_date']+' net '+str(rec['pnl_pct'])+'%')
+    if signals:
+        notify('LAST30 PAPER OPEN '+last+' | '+signals[0]['guard']+' | '+', '.join(x['symbol']+' '+str(x['entry_close']) for x in signals))
 
-        # settle pending at the next session's 09:30 open
-        still = []
-        for p in st["pending"]:
-            if p["symbol"] != sym:
-                still.append(p); continue
-            nxt = [x for x in dates if x > p["date"]]
-            if not nxt:
-                still.append(p); continue
-            nd = nxt[0]
-            px_open = float(O.loc[nd])
-            pnl = px_open / p["entry_close"] - 1 - COST
-            rec = {**p, "settle_date": nd, "exit_open": round(px_open, 4),
-                   "pnl_pct": round(pnl * 100, 4), "status": "closed"}
-            st["done"].append(rec)
-            with LEDGER.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(rec) + chr(10))
-            print(f"SETTLE {sym} {p['date']}->{nd} pnl {pnl*100:+.3f}%")
-            notify("LAST30 PAPER CLOSE " + sym + " " + p["date"] + "->" + nd
-                   + " | entry " + str(p["entry_close"]) + " -> open " + str(round(px_open, 2))
-                   + " | P&L " + f"{pnl*100:+.3f}%" + " net (2bp)")
-        st["pending"] = still
-
-        # new signal on the latest session
-        r30 = float(P.loc[last, 389] / P.loc[last, 359] - 1.0)
-        have = any(p["symbol"] == sym and p["date"] == last for p in st["pending"])
-        print(f"{sym} last {last} r30 {r30*100:+.3f}% close {P.loc[last,389]:.2f}")
-        if r30 < 0 and not have:
-            entry = float(P.loc[last, 389])
-            rec = {"symbol": sym, "date": last, "r30": round(r30 * 100, 4),
-                   "entry_close": round(entry, 4), "status": "pending",
-                   "deep": bool(r30 <= -0.005), "abs_r30": round(abs(r30) * 100, 3)}
-            st["pending"].append(rec)
-            new_signals.append(rec)
-            print(f"OPEN {sym} {last} r30 {r30*100:+.3f}% entry {entry:.2f}")
-    # consolidated OPEN alert with sizing guard (portfolio-risk rules)
-    if new_signals:
-        n = len(new_signals)
-        if n >= 8:
-            guard, advice = "BROAD NIGHT", "size 0.5x (market-wide dip)"
-        elif n == 1:
-            guard, advice = "SINGLE NAME", "cap size (concentration)"
-        else:
-            guard, advice = "NORMAL", "unit size"
-        for rec in new_signals:
-            rec["n_signals"] = n
-            rec["guard"] = guard
-            with LEDGER.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(rec) + chr(10))
-        lines = [f"LAST30 PAPER OPEN {new_signals[0]['date']} | {n} signal(s)"]
-        for rec in new_signals:
-            lines.append(f"- {rec['symbol']} R30 {rec['r30']:+.3f}% entry {rec['entry_close']}"
-                         + (" DEEP" if rec["deep"] else ""))
-        lines.append(f"guard: {guard} -> {advice} | exit next 09:30 open")
-        lines.append("VERDICT: PAPER LONG (last30 overnight candidate)")
-        notify(chr(10).join(lines))
-    st["done"] = st["done"][-200:]
-    save_state(st)
-
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':
+    if sys.argv[1:2]==['--bars']:
+        try:fetch(*sys.argv[2:5]).to_parquet(sys.argv[5],index=False)
+        except Exception as e:
+            raise SystemExit(42 if '429' in str(e) or 'quota' in str(e).lower() else 1)
+    else:
+        with STATE.with_suffix('.lock').open('a+b') as guard:
+            msvcrt.locking(guard.fileno(),msvcrt.LK_NBLCK,1)
+            run_batch()

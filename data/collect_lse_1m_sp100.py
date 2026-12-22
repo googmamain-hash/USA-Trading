@@ -2,7 +2,7 @@
 """Pull LSE 1-minute bars for S&P 100 names not yet present, newest-first window
 (3 years: 2023-12-18 -> 2026-12-16) within the daily row budget (12.5M).
 Writes data/lse/{SYM}_1m_3y.parquet (parts _{SYM}_3y_{i}.parquet merged).
-Stops cleanly when budget < 800k rows left. Resumable."""
+Stops cleanly when budget < 2M rows left (reserve for evening US jobs). Resumable."""
 from __future__ import annotations
 
 import json
@@ -29,7 +29,7 @@ from lse_client import export_to_file, usage  # noqa: E402
 
 OUT = ROOT / "data" / "lse"
 RANGES = [("2023-12-18", "2025-06-30"), ("2025-07-01", "2026-12-16")]
-NEED = 800_000
+NEED = 2_000_000  # reserve for the evening US jobs (pre-close + LAST30 need ~80k rows/day); was 800k and a low-leftover day starved them on 2026-12-21
 
 
 def main():

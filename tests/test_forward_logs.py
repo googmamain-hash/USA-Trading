@@ -89,7 +89,7 @@ def install_discord_stub():
 
 # ------------------------------------------------------------------ synthetic data
 
-LAST30_SESSIONS = ["2026-12-16", "2026-12-17", "2026-12-18"]
+LAST30_SESSIONS = ["2026-12-17", "2026-12-18", "2026-12-21"]
 LAST30_LAST = LAST30_SESSIONS[-1]
 
 
@@ -103,7 +103,7 @@ def last30_frame() -> pd.DataFrame:
                                tz="America/New_York")
         for i in range(390):
             close = 99.0 if (si == n - 1 and i == 389) else 100.0
-            rows.append({"time": stamps[i], "date": day, "idx": i,
+            rows.append({"time": stamps[i], "et": stamps[i], "date": day, "idx": i,
                          "open": 100.0, "close": close})
     return pd.DataFrame(rows)
 
@@ -184,13 +184,22 @@ def case_preclose():
 
 
 def case_last30():
+    """V13.1 interface: run_batch() after US close (day == last session), bounded_fetch patched."""
+    import datetime as _dt
+
+    class _FakeDT(_dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return _dt.datetime(2026, 12, 21, 17, 0, tzinfo=tz)
+
     m = importlib.import_module("last30_overnight_paper")
     state, ledger = fresh(SCRATCH / "last30_state.json"), fresh(SCRATCH / "last30_trades.jsonl")
+    fresh(SCRATCH / "last30_state.transaction")
     notified = []
-    with patched(m, STATE=state, LEDGER=ledger,
-                 fetch=lambda sym, dfrom, dto: last30_frame(),
+    with patched(m, STATE=state, LEDGER=ledger, datetime=_FakeDT,
+                 bounded_fetch=lambda sym, dfrom, dto: last30_frame(),
                  notify=lambda text: notified.append(text)):
-        m.main()
+        m.run_batch()
     assert state.exists(), "state file not written"
     st = json.loads(state.read_text())
     pend = st["pending"]

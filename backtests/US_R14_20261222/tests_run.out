@@ -1,0 +1,33 @@
+test_early_close_no_decision (test_offline_regressions.DecideWindowTests.test_early_close_no_decision) ... ok
+test_future_stamp_in_record_rejected (test_offline_regressions.DecideWindowTests.test_future_stamp_in_record_rejected) ... ok
+test_lock_then_replay_same_record (test_offline_regressions.DecideWindowTests.test_lock_then_replay_same_record) ... ok
+test_locked_outside_window_rejected (test_offline_regressions.DecideWindowTests.test_locked_outside_window_rejected) ... ok
+test_missed_after_lock_window (test_offline_regressions.DecideWindowTests.test_missed_after_lock_window) ... ok
+test_naive_timestamp_rejected (test_offline_regressions.DecideWindowTests.test_naive_timestamp_rejected) ... ok
+test_waiting_before_1031 (test_offline_regressions.DecideWindowTests.test_waiting_before_1031) ... ok
+test_calendar_early_close_and_following (test_offline_regressions.ExactBarTests.test_calendar_early_close_and_following) ... ok
+test_duplicate_1559_row_rejected (test_offline_regressions.ExactBarTests.test_duplicate_1559_row_rejected) ... ok
+test_exact_0930_open_uses_slot_zero (test_offline_regressions.ExactBarTests.test_exact_0930_open_uses_slot_zero) ... ok
+test_exact_bar_found (test_offline_regressions.ExactBarTests.test_exact_bar_found) ... ok
+test_missing_1559_not_forward_filled (test_offline_regressions.ExactBarTests.test_missing_1559_not_forward_filled) ... ok
+test_nonpositive_or_nan_rejected (test_offline_regressions.ExactBarTests.test_nonpositive_or_nan_rejected) ... ok
+test_duplicate_run_is_idempotent (test_offline_regressions.LedgerDuplicateRunTests.test_duplicate_run_is_idempotent) ... No new paper events
+ok
+test_interrupted_transaction_is_replayed_not_duplicated (test_offline_regressions.LedgerDuplicateRunTests.test_interrupted_transaction_is_replayed_not_duplicated) ... No new paper events
+ok
+test_fresh_broad_fall_is_put (test_offline_regressions.RegimeGapTests.test_fresh_broad_fall_is_put) ... ok
+test_fresh_broad_rise_is_call (test_offline_regressions.RegimeGapTests.test_fresh_broad_rise_is_call) ... ok
+test_future_vol_bar_rejected (test_offline_regressions.RegimeGapTests.test_future_vol_bar_rejected) ... ok
+test_inverted_curve_routes_cash (test_offline_regressions.RegimeGapTests.test_inverted_curve_routes_cash) ... ok
+test_missing_breadth_name_is_input_gap (test_offline_regressions.RegimeGapTests.test_missing_breadth_name_is_input_gap) ... ok
+test_mixed_when_no_broad_trend (test_offline_regressions.RegimeGapTests.test_mixed_when_no_broad_trend) ... ok
+test_nonfinite_return_is_input_gap (test_offline_regressions.RegimeGapTests.test_nonfinite_return_is_input_gap) ... ok
+test_nonpositive_vix_rejected (test_offline_regressions.RegimeGapTests.test_nonpositive_vix_rejected) ... ok
+test_price_bar_wrong_day_rejected (test_offline_regressions.RegimeGapTests.test_price_bar_wrong_day_rejected) ... ok
+test_stale_price_bar_label_rejected (test_offline_regressions.RegimeGapTests.test_stale_price_bar_label_rejected) ... ok
+test_stale_vol_bar_rejected (test_offline_regressions.RegimeGapTests.test_stale_vol_bar_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.087s
+
+OK

@@ -30,8 +30,15 @@ def _bootstrap_calendar():
     if cur is None or _os.path.abspath(getattr(cur, "__file__", "")) != _os.path.abspath(std_path):
         spec = _ilu.spec_from_file_location("calendar", std_path)
         mod = _ilu.module_from_spec(spec)
-        spec.loader.exec_module(mod)
         _sys.modules["calendar"] = mod
+        try:
+            spec.loader.exec_module(mod)
+        except BaseException:
+            if cur is None:
+                _sys.modules.pop("calendar", None)
+            else:
+                _sys.modules["calendar"] = cur
+            raise
     if "ny_cal" not in _sys.modules:
         here = _os.path.dirname(_os.path.abspath(__file__))
         spec2 = _ilu.spec_from_file_location("ny_cal", _os.path.join(here, "calendar.py"))

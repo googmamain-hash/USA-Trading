@@ -18,6 +18,11 @@ if not (ROOT / "data").exists() and not (ROOT / "jobs").exists():
 JOBS = ROOT / "jobs"
 CRON_JOBS = Path.home() / "AppData/Local/hermes/cron/jobs.json"
 POST_FIX = datetime(2026, 12, 19, 7, 0, tzinfo=timezone.utc).timestamp()  # pandas/venv fix
+# Job-specific known-failure epochs (failure at or before this instant was diagnosed and fixed later):
+JOB_FIX = {
+    "59c8727ab6b5": datetime(2026, 12, 21, 15, 0, tzinfo=timezone.utc).timestamp(),  # 09:40 capture failed on pre-V13.2 wrapper (calendar shadowing); V13.2 Pythons 3.12 pin; 1550 capture OK 02:20 IST
+    "061ee59e0125": datetime(2026, 12, 21, 22, 0, tzinfo=timezone.utc).timestamp(),  # 12-22 03:00 IST LSE quota abort; reserve raised 800k->2M and 12-21 session caught up manually
+}
 HOUR = 3600
 
 REQUIRED_DATA = [
@@ -42,8 +47,9 @@ def main():
         for j in usa:
             if j.get("last_status") == "error" and j.get("last_run_at"):
                 ts = datetime.fromisoformat(j["last_run_at"]).timestamp()
-                tag = "POST-FIX FAILURE" if ts > POST_FIX else "pre-fix (known)"
-                if ts > POST_FIX:
+                cut = max(POST_FIX, JOB_FIX.get(j.get("id"), 0.0))
+                tag = "POST-FIX FAILURE" if ts > cut else "pre-fix (known)"
+                if ts > cut:
                     fails.append(f"cron {j['name']}: {tag} at {j['last_run_at'][:16]}")
                 else:
                     warns.append(f"cron {j['name']}: {tag} at {j['last_run_at'][:16]} (next {str(j.get('next_run_at',''))[:16]})")

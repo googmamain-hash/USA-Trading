@@ -1,0 +1,7 @@
+# Hermes independent review request
+
+Work on the US paper system in C:\USA Trading. Read AGENTS.md. Return findings and proposed changes for review. Do not send messages, trade, alter schedules, repair environments, write ledgers, or edit production jobs. Do not include credentials or account details.
+
+1. Audit the LAST30 timeout. Compare the project script and scheduled copy. Check provider retries, maximum fetch time, restart idempotence, forward filling of the 15:29 and 15:59 minute closes, and use of the exact next session 09:30 opening bar. Report record dates affected. Design isolated offline tests for missing and shortened sessions, interruptions after ledger writes and duplicate runs.
+2. Trace the historical 09:40 SPXW/SPY credit failure. Determine whether it predates the switch to a direct script. Check sanitized scheduler metadata, script paths, process environment and receipt times. Keep the difference between provider, scheduler and language model failures explicit. Do not call the broker or change credentials.
+3. Review jobs/paper_watch/regime.py and audit_selector.py independently. Challenge the 10:31 time gate, future prices, stale inputs, unavailable exits, refresh after restart and outcome exclusions. Run python -B -m unittest discover -v from the installed paper_watch folder in an isolated test copy. Report reproducible issues with test names and no proposed trading deployment. No changes to thresholds based on realized performance.

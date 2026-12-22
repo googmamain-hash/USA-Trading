@@ -1,0 +1,99 @@
+universe ['AAPL', 'AMD', 'AMZN', 'AVGO', 'GOOGL', 'META', 'MSFT', 'NVDA', 'QQQ', 'SPY', 'TSLA']; sessions 2511 2016-12-19..2026-12-15
+valid sessions 2483 of 2511 (invalid 28)
+nonzero-second rows in 1m files: {'AAPL': 0, 'AMD': 0, 'AMZN': 0, 'AVGO': 0, 'GOOGL': 0, 'META': 0, 'MSFT': 0, 'NVDA': 0, 'QQQ': 0, 'SPY': 0, 'TSLA': 0}
+duplicate (day,minute) rows within RTH (all minutes): {'AAPL': 0, 'AMD': 0, 'AMZN': 0, 'AVGO': 0, 'GOOGL': 0, 'META': 0, 'MSFT': 0, 'NVDA': 0, 'QQQ': 0, 'SPY': 0, 'TSLA': 0}
+official NYSE early-close dates in sample: 21 | SPY afternoon/morning volume ratio: {'2017-07-03': 0.21, '2017-11-24': 0.37, '2018-07-03': 0.21, '2018-11-23': 0.17, '2018-12-24': 0.16, '2019-07-03': 0.38, '2019-11-29': 0.41, '2019-12-24': 0.25, '2020-11-27': 0.19, '2020-12-24': 0.26, '2021-11-26': 0.15, '2022-11-25': 0.25, '2023-07-03': 0.07, '2023-11-24': 0.2, '2024-07-03': 0.26, '2024-11-29': 0.44, '2024-12-24': 0.48, '2025-07-03': 0.13, '2025-11-28': 0.32, '2025-12-24': 0.13, '2026-11-27': 0.3}
+  early-close dates in the valid mark mask: 0 | invalid: 21
+  non-early-close days with ratio<0.5 (kept in mask if complete): ['2017-07-21', '2017-08-29', '2017-09-07', '2017-12-01', '2019-09-10', '2019-10-03', '2019-12-13', '2019-12-20', '2021-01-15', '2021-12-17', '2025-04-07', '2025-07-16', '2025-10-07']
+
+INVALID DAYS: 28 | early-close (last RTH bar <15:54): 21 | whole-day missing (0 marks present): 0
+early_close  n_missing_symbols
+False        1                    7
+True         2                    1
+             3                    2
+             4                    3
+             5                    2
+             6                    1
+             7                    2
+             9                    2
+             10                   2
+             11                   6
+      date  n_missing_marks  n_missing_symbols missing_symbols  last_rth_minute last_rth_hhmm  early_close missing_fields
+2017-09-14                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+2018-08-07                1                  1            TSLA              959         15:59        False        TSLA.lo
+2018-08-13                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+2019-06-17                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+2019-11-18                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+2021-07-09                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+2022-02-16                1                  1           GOOGL              959         15:59        False       GOOGL.lo
+['2017-07-03', '2017-11-24', '2018-07-03', '2018-11-23', '2018-12-24', '2019-07-03', '2019-11-29', '2019-12-24', '2020-11-27', '2020-12-24', '2021-11-26', '2022-11-25', '2023-07-03', '2023-11-24', '2024-07-03', '2024-11-29', '2024-12-24', '2025-07-03', '2025-11-28', '2025-12-24', '2026-11-27']
+
+SPY official daily open match by minute bar:
+  09:29 open: median|diff| 1.56 bp, p90 5.00 bp, exact 4.6%
+  09:30 open: median|diff| 0.26 bp, p90 0.85 bp, exact 26.8%
+  09:30 close: median|diff| 3.88 bp, p90 11.33 bp, exact 1.4%
+  09:31 open: median|diff| 3.95 bp, p90 11.27 bp, exact 1.3%
+SPY 15:59 1m close vs daily close: median|diff| 0.82 bp
+
+CORPORATE ACTIONS
+dolt splits rows for universe: 10
+act_symbol    ex_date  to_factor  for_factor
+      AAPL 2020-08-31        4.0         1.0
+      TSLA 2020-08-31        4.0         1.0
+      NVDA 2021-07-20        4.0         1.0
+      AMZN 2022-05-26       20.0         1.0
+      AMZN 2022-06-06       20.0         1.0
+     GOOGL 2022-06-30       20.0         1.0
+     GOOGL 2022-07-18       20.0         1.0
+      TSLA 2022-08-25        3.0         1.0
+      NVDA 2024-06-10       10.0         1.0
+      AVGO 2024-07-15       10.0         1.0
+  split 2020-08-31: prior session 2020-08-28; overnight gross per name (signal-agnostic): min -0.12%, median 0.60%, max 2.41%
+  split 2021-07-20: prior session 2021-07-19; overnight gross per name (signal-agnostic): min -0.59%, median -0.12%, max 1.18%
+  split 2022-05-26: prior session 2022-05-25; overnight gross per name (signal-agnostic): min -0.20%, median 1.49%, max 2.29%
+  split 2022-06-06: prior session 2022-06-03; overnight gross per name (signal-agnostic): min -2.33%, median -1.31%, max -0.42%
+  split 2022-06-30: prior session 2022-06-29; overnight gross per name (signal-agnostic): min -1.46%, median -0.26%, max 1.39%
+  split 2022-07-18: prior session 2022-07-15; overnight gross per name (signal-agnostic): min 0.60%, median 1.46%, max 2.30%
+  split 2022-08-25: prior session 2022-08-24; overnight gross per name (signal-agnostic): min -1.65%, median -0.08%, max 0.54%
+  split 2024-06-10: prior session 2024-06-07; overnight gross per name (signal-agnostic): min -0.39%, median -0.03%, max 0.84%
+  split 2024-07-15: prior session 2024-07-12; overnight gross per name (signal-agnostic): min 0.08%, median 0.34%, max 1.54%
+  extreme |overnight gross|>20%: 6 of 27313
+      date level_1     gross      abs
+2025-10-03     AMD  0.374530 0.374530
+2026-11-20    NVDA  0.336774 0.336774
+2023-05-24    NVDA  0.260851 0.260851
+2022-10-26    META -0.243927 0.243927
+2022-02-02    META -0.242679 0.242679
+2018-10-24     AMD -0.219417 0.219417
+2018-07-25    META -0.198194 0.198194
+2023-02-01    META  0.197308 0.197308
+2018-11-15    NVDA -0.194868 0.194868
+2024-12-12    AVGO  0.181773 0.181773
+2019-10-23    TSLA  0.172803 0.172803
+2024-02-01    META  0.166375 0.166375
+  price level TSLA 2020-08-31: 1m close15:54 165.52 vs sp500_daily close 166.11
+  price level NVDA 2024-06-10: 1m close15:54 122.33 vs sp500_daily close 121.79
+  price level AAPL 2020-08-31: 1m close15:54 129.56 vs sp500_daily close 129.04
+
+PEAD funnel: {'earnings_rows_total': 43540, 'rows_in_window': 22846, 'syms_in_earnings': 503, 'syms_sp500': 503, 'sym_set_equal': True}
+ET hour counts (in-window): {0: 4, 1: 3, 2: 22, 3: 48, 4: 8, 5: 163, 6: 6306, 7: 4603, 8: 1613, 9: 193, 10: 31, 11: 16, 12: 37, 13: 27, 14: 25, 15: 31, 16: 8924, 17: 551, 18: 124, 19: 39, 20: 49, 21: 16, 22: 10, 23: 3}
+after-16:00 share: 42.5 %
+weekend announcements: 66
+latest 6 clock times: {'16:00': 8924, '06:00': 6306, '07:00': 4603, '08:00': 1613, '17:00': 551, '09:00': 193}
+funnel: symbol-not-in-universe 0, edge 0, price-missing 27, reaction<=0 10963, kept(rows) 11856
+kept rows 11856 unique (date,symbol) 11848 dupes removed 8
+event-date span 2015-01-08 → 2026-12-01 | n dates 1873
+events per date: mean 6.33 max 45
+concurrent open events: mean 39.7 max 181 over occupied sessions; share of sessions with any event 99.1%
+event dates whose D+1..D+10 window overlaps another event's window: 1873 of 1873 (100.0%)
+SURVIVORSHIP: n symbols 503 | first-data dates: min 1962-01-02 median 1992-06-01 max 2026-10-01 | symbols with history before 1990: 233 | starting after 2015-01-01: 48
+known removed/acquired S&P500 tickers present in this universe: [] of 37
+symbols in sp500_daily: 503 | earnings_sp500 symbols: 503 | equal: True
+
+BENCHMARK: old mismatched vs same-times (strong, from stage1):
+  strong 5bp: same-close 19.712 | mismatched(SPY close D->D+10) 12.418 | same-times(SPY open D+1->close D+10) 17.124 | implicit overnight SPY drift in mismatch 4.706 bp
+
+OLD panel (15:59/15:29, frozen close entry): n 13393 mean net bps 13.879 | dates 2232 | span 2016-12-19 2026-12-15
+NEW delayed timing: nights 2236 signals 13651 | signals old 13393 | diff 258
+
+wrote stage1_audit.txt
