@@ -1,0 +1,23 @@
+{
+ "asof": "2026-12-21",
+ "boundary_min": "2026-12-22",
+ "details": {
+  "benchmark_end": "2026-12-21",
+  "benchmark_start": "2026-09-22",
+  "duplicate_spy_sessions": [],
+  "expected_sessions": 64,
+  "first_missing": [
+   "2026-12-21"
+  ],
+  "invalid_spy_sessions": [],
+  "missing_spy_sessions": [
+   "2026-12-21"
+  ],
+  "spy_rows": 63
+ },
+ "error": "complete valid SPY benchmark required for 2026-09-22..2026-12-21; missing=1 duplicate=0 invalid=0",
+ "forward_start": "2026-12-22",
+ "mode": "R18_FORWARD_RUNNER",
+ "state_written": false,
+ "status": "SPY_BENCHMARK_INCOMPLETE"
+}

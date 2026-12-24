@@ -1,0 +1,115 @@
+{
+ "asof": "2026-12-18",
+ "boundary_min": "2026-12-22",
+ "data_dir": "C:\\USA Trading\\data",
+ "forward_start": "2026-12-22",
+ "mode": "R18_FORWARD_RUNNER",
+ "prepared": {
+  "as_of": "2026-12-18",
+  "bars": "bars.csv",
+  "events": "events.csv",
+  "forward_start": "2026-12-22",
+  "lookback": {
+   "bar_days": 90,
+   "bar_start": "2026-09-19",
+   "event_days": 30,
+   "event_start": "2026-11-18"
+  },
+  "manifest_path": "C:\\USA Trading\\backtests\\US_R18_review\\prepared\\2026-12-18\\manifest.json",
+  "notes": [
+   "fresh input built from local project parquet files only; no network",
+   "rows/events after as_of excluded (no lookahead)",
+   "complete SPY benchmark required on every session from bar_start through as_of",
+   "forward boundary is separate and immutable; minimum 2026-12-22",
+   "paper forward shadow only; not a live order or performance claim"
+  ],
+  "prepared_dir": "C:\\USA Trading\\backtests\\US_R18_review\\prepared\\2026-12-18",
+  "row_counts": {
+   "bars_rows": 32248,
+   "events_after_asof_excluded": 501,
+   "events_before_window_excluded": 42983,
+   "events_invalid_dropped": 0,
+   "events_naive_dropped": 0,
+   "events_rows": 56,
+   "events_rows_raw": 43540,
+   "spy_rows": 64,
+   "spy_rows_on_asof": 1,
+   "stock_duplicate_rows_excluded_by_pead": 0,
+   "stock_rows_on_asof": 503,
+   "stock_spy_rows_excluded": 0,
+   "stocks_rows": 32184
+  },
+  "schema": "r18_prepared_input_v1",
+  "source": {
+   "events": "C:\\USA Trading\\data\\earnings_sp500.parquet",
+   "events_parquet": "earnings_sp500.parquet",
+   "spy": "C:\\USA Trading\\data\\underlying_daily_long.parquet",
+   "spy_parquet": "underlying_daily_long.parquet",
+   "stocks": "C:\\USA Trading\\data\\sp500_daily.parquet",
+   "stocks_parquet": "sp500_daily.parquet"
+  },
+  "spy_benchmark": {
+   "first": "2026-09-21",
+   "last": "2026-12-18",
+   "rows": 64,
+   "sessions": 64,
+   "status": "COMPLETE"
+  }
+ },
+ "prepared_dir": "C:\\USA Trading\\backtests\\US_R18_review\\prepared\\2026-12-18",
+ "root": "C:\\USA Trading\\backtests\\US_R18_review",
+ "shadow": {
+  "asof": "2026-12-18",
+  "changes": [],
+  "counts": {
+   "duplicate_events_deduped": 0,
+   "entries_recorded": 0,
+   "entry_unavailable": 0,
+   "exit_unavailable": 0,
+   "exits_recorded": 0,
+   "future_events_ignored": 0,
+   "historical_rejected": 56,
+   "missed_signal_window_ignored": 0,
+   "new_signals": 0,
+   "reaction_unavailable": 0,
+   "weak_ignored": 0
+  },
+  "data_stale": false,
+  "events": {
+   "events_rows_raw": 56,
+   "events_valid": 56,
+   "invalid_event_time_rows": 0,
+   "naive_event_time_rows": 0
+  },
+  "forward_start": "2026-12-22",
+  "input": {
+   "bars_max_date_used": "2026-12-18",
+   "bars_rows_invalid_dropped": 0,
+   "bars_rows_raw": 32248,
+   "bars_rows_usable": 32248,
+   "bars_rows_used_le_asof": 32248,
+   "duplicate_bar_keys": [],
+   "duplicate_bar_rows_excluded": 0,
+   "future_bar_rows_ignored": 0,
+   "manifest": "C:\\USA Trading\\backtests\\US_R18_review\\prepared\\2026-12-18\\manifest.json"
+  },
+  "mode": "FORWARD_SHADOW",
+  "note": "Forward-only paper shadow. No orders, network, schedule or LLM.",
+  "positions_status": {
+   "CLOSED": 0,
+   "ENTRY_UNAVAILABLE": 0,
+   "EXIT_UNAVAILABLE": 0,
+   "OPEN": 0,
+   "PENDING_ENTRY": 0,
+   "REACTION_UNAVAILABLE": 0
+  },
+  "positions_summary": {},
+  "schema": "pead_shadow_v1",
+  "state_positions": 0,
+  "state_written": true,
+  "status": "OK"
+ },
+ "state_dir": "C:\\USA Trading\\backtests\\US_R18_review\\shadow_state",
+ "state_written": true,
+ "status": "OK"
+}

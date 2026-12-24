@@ -1,0 +1,26 @@
+{
+ "spy_option_quote_available": [
+  "data/spy_option_tape.parquet: 2026-09-17..2026-12-15 10-min/5-min OHLC bars (no bid/ask/OI/IV/volume), 54 dates, 7 expiries, 13 strikes",
+  "data/local_ai_quotes/captures/2026-12-21/quotes.json: one 20:50:34Z snapshot, 4 contracts (2 SPXW + 2 OTM SPY puts 716/727 exp 2026-12-21) with bid/ask/sizes/mark/IV/Greeks/OI/volume; 16.76s delayed; window_missed",
+  "data/chains.json as_of 2026-12-21: SPY expiry calendar (32 expirations 2026-12-21..2029-06-15) metadata only",
+  "backtests spy_lab_history_20261221 + spy_2024_pilot_20261220: 2020-2025 EOD chain snapshots; 2025 ends 2025-12-12; no 2026"
+ ],
+ "spy_option_quote_gaps": [
+  "no SPY option quotes for 2026-12-16..2026-12-18 or 2026-12-22 in saved files",
+  "only 2 SPY contracts quoted on 2026-12-21 at one instant (both deep OTM puts), no SPY calls/ATM/full chain",
+  "no continuous SPY bid/ask quote history for 2026 (only OHLC bars through 12-15)",
+  "no intraday VIX/VIX3M; no VIX/VIX3M on 2026-12-21 or 2026-12-22"
+ ],
+ "spy_option_quote_status": "PARTIAL / NOT ENOUGH FOR A FULLY QUOTED RECENT CHAIN",
+ "vix_vix3m_available": [
+  "data/spx_vix_daily.parquet: date,spx,vix; 3763 rows 2012-01-03..2026-12-18; 243/243 2026 sessions through 12-18; last vix 17.39",
+  "data/vix3m_daily.parquet: date,vix3m; 3763 rows 2012-01-03..2026-12-18; exact same dates; 243/243 2026 sessions; last vix3m 20.29",
+  "backups through 2026-12-16; underlying_daily VIX daily copy through 2026-12-18 (no VIX3M)"
+ ],
+ "vix_vix3m_gaps": [
+  "no 2026-12-21 or 2026-12-22 VIX/VIX3M values (and nothing after 2026-12-18)",
+  "no intraday VIX/VIX3M bars/quotes saved anywhere under data; spx_5min is SPX price bars only",
+  "backup files lag main by two sessions (2026-12-16)"
+ ],
+ "vix_vix3m_status": "DAILY FALLBACK AVAILABLE THROUGH 2026-12-18 ONLY; NO INTRADAY"
+}

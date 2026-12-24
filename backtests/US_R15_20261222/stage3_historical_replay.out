@@ -1,0 +1,95 @@
+{
+ "mode": "HISTORICAL_REPLAY_NOT_FORWARD",
+ "events": 4,
+ "dates": 2,
+ "costs": {
+  "2": {
+   "events": 4,
+   "dates": 2,
+   "mean_bp": -185.4602265476265,
+   "win_pct": 25.0,
+   "profit_factor": 0.48853172786968635,
+   "eqdate_bp": 112.5509869484396,
+   "first_bp": -185.4602265476265,
+   "second_bp": null,
+   "cost_line": "2 bp round-trip deducted from excess; SPY same-times benchmark; no borrow/slippage beyond cost"
+  },
+  "5": {
+   "events": 4,
+   "dates": 2,
+   "mean_bp": -188.4602265476265,
+   "win_pct": 25.0,
+   "profit_factor": 0.4834634032350735,
+   "eqdate_bp": 109.5509869484396,
+   "first_bp": -188.4602265476265,
+   "second_bp": null,
+   "cost_line": "5 bp round-trip deducted from excess; SPY same-times benchmark; no borrow/slippage beyond cost"
+  },
+  "10": {
+   "events": 4,
+   "dates": 2,
+   "mean_bp": -193.4602265476265,
+   "win_pct": 25.0,
+   "profit_factor": 0.4751536962000544,
+   "eqdate_bp": 104.5509869484396,
+   "first_bp": -193.4602265476265,
+   "second_bp": null,
+   "cost_line": "10 bp round-trip deducted from excess; SPY same-times benchmark; no borrow/slippage beyond cost"
+  }
+ },
+ "buyhold_note": "Historical replay only; no forward evidence created.",
+ "window": [
+  "2026-11-25",
+  "2026-12-18"
+ ],
+ "events_preview": [
+  {
+   "date": "2026-12-01",
+   "symbol": "NTAP",
+   "reaction": 0.062293,
+   "entry": "2026-12-02",
+   "exit": "2026-12-15",
+   "entry_open": 168.990005,
+   "exit_close": 169.690002,
+   "stock_ret": 0.004142,
+   "spy_ret": -0.066915,
+   "ex": 0.071057
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "COO",
+   "reaction": 0.056767,
+   "entry": "2026-12-07",
+   "exit": "2026-12-18",
+   "entry_open": 61.360001,
+   "exit_close": 58.029999,
+   "stock_ret": -0.05427,
+   "spy_ret": 0.00349,
+   "ex": -0.05776
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ULTA",
+   "reaction": 0.058826,
+   "entry": "2026-12-07",
+   "exit": "2026-12-18",
+   "entry_open": 675.0,
+   "exit_close": 635.369995,
+   "stock_ret": -0.058711,
+   "spy_ret": 0.00349,
+   "ex": -0.062201
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "VEEV",
+   "reaction": 0.027105,
+   "entry": "2026-12-07",
+   "exit": "2026-12-18",
+   "entry_open": 276.329987,
+   "exit_close": 270.529999,
+   "stock_ret": -0.020989,
+   "spy_ret": 0.00349,
+   "ex": -0.02448
+  }
+ ]
+}

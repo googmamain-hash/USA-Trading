@@ -56,7 +56,7 @@ negative in both halves, so it stays killed.)
   ({"SPXW":[...],"SPY":[...]}) apply to `--emit-contracts` and `--ingest`.
 - **Real mode** (`--allow-real-root`) **requires both**; daily-close fallback is refused:
   `REFERENCE_UNAVAILABLE` (missing/stale-source/no-timestamp) and `LISTED_STRIKES_REQUIRED`.
-- Reference age > 30 s (or future-dated) → `REFERENCE_STALE`, exit non-zero, **no contracts emitted**.
+- Reference age > 30 s (or >2 s future-dated, allowing provider-clock lead) → `REFERENCE_STALE`, exit non-zero, **no contracts emitted**.
 - Strike selection resolves only against the provided listed strikes: nearest, ties lower
   (SPXW ATM = nearest $5 strike to live SPX; SPY legs = floor of 0.995×spot / 0.98×spot, distinct).
 - Dry mode may still use calendar-derived strikes, explicitly labeled dry-only.

@@ -1,0 +1,54 @@
+=== test_stage1_audit ===
+test_01_valid_no_signal_control (test_stage1_audit.Stage1AuditTests.test_01_valid_no_signal_control) ... ok
+test_02_valid_closed_bccs_control (test_stage1_audit.Stage1AuditTests.test_02_valid_closed_bccs_control) ... ok
+test_03_valid_ttm_template (test_stage1_audit.Stage1AuditTests.test_03_valid_ttm_template) ... ok
+test_04_missing_vix (test_stage1_audit.Stage1AuditTests.test_04_missing_vix) ... ok
+test_05_stale_vix (test_stage1_audit.Stage1AuditTests.test_05_stale_vix) ... ok
+test_06_stale_underlying_decision (test_stage1_audit.Stage1AuditTests.test_06_stale_underlying_decision) ... ok
+test_07_stale_underlying_signal_receipt (test_stage1_audit.Stage1AuditTests.test_07_stale_underlying_signal_receipt) ... ok
+test_08_stale_leg_timestamp (test_stage1_audit.Stage1AuditTests.test_08_stale_leg_timestamp) ... ok
+test_09_future_timestamp (test_stage1_audit.Stage1AuditTests.test_09_future_timestamp) ... ok
+test_10_future_decision (test_stage1_audit.Stage1AuditTests.test_10_future_decision) ... ok
+test_11_duplicate_keys_in_snapshot (test_stage1_audit.Stage1AuditTests.test_11_duplicate_keys_in_snapshot) ... ok
+test_12_missing_snapshot (test_stage1_audit.Stage1AuditTests.test_12_missing_snapshot) ... ok
+test_13_missing_leg (test_stage1_audit.Stage1AuditTests.test_13_missing_leg) ... ok
+test_14_unpriced_exit_stale_leg (test_stage1_audit.Stage1AuditTests.test_14_unpriced_exit_stale_leg) ... ok
+test_15_unpriced_no_exit_record (test_stage1_audit.Stage1AuditTests.test_15_unpriced_no_exit_record) ... ok
+test_16_open_awaiting_exit_not_unpriced_yet (test_stage1_audit.Stage1AuditTests.test_16_open_awaiting_exit_not_unpriced_yet) ... ok
+test_17_loosened_gate_is_flagged_not_accepted (test_stage1_audit.Stage1AuditTests.test_17_loosened_gate_is_flagged_not_accepted) ... ok
+test_18_future_saved_session_with_obs_log (test_stage1_audit.Stage1AuditTests.test_18_future_saved_session_with_obs_log) ... ok
+test_19_read_only_fixture_tree (test_stage1_audit.Stage1AuditTests.test_19_read_only_fixture_tree) ... ok
+test_20_future_snapshot_vs_asof (test_stage1_audit.Stage1AuditTests.test_20_future_snapshot_vs_asof) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.587s
+
+OK
+=== test_stage2_outputs ===
+test_arms_and_robustness_outputs (test_stage2_outputs.Stage2OutputTests.test_arms_and_robustness_outputs) ... ok
+test_r14_reconciliation_exact (test_stage2_outputs.Stage2OutputTests.test_r14_reconciliation_exact) ... ok
+test_volume_split (test_stage2_outputs.Stage2OutputTests.test_volume_split) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.111s
+
+OK
+=== test_stage3_shadow ===
+test_01_valid_signal_pending_and_no_lookahead (test_stage3_shadow.Stage3ShadowTests.test_01_valid_signal_pending_and_no_lookahead) ... ok
+test_02_restart_idempotence_same_asof (test_stage3_shadow.Stage3ShadowTests.test_02_restart_idempotence_same_asof) ... ok
+test_03_entry_next_open_exact_and_idempotent (test_stage3_shadow.Stage3ShadowTests.test_03_entry_next_open_exact_and_idempotent) ... ok
+test_04_exit_d_plus_10_and_metrics (test_stage3_shadow.Stage3ShadowTests.test_04_exit_d_plus_10_and_metrics) ... ok
+test_05_missing_entry_bar_no_fabricated_fill (test_stage3_shadow.Stage3ShadowTests.test_05_missing_entry_bar_no_fabricated_fill) ... ok
+test_06_missing_exit_bar_stays_unavailable (test_stage3_shadow.Stage3ShadowTests.test_06_missing_exit_bar_stays_unavailable) ... ok
+test_07_missing_reaction_close (test_stage3_shadow.Stage3ShadowTests.test_07_missing_reaction_close) ... ok
+test_08_missing_files_and_stale_data (test_stage3_shadow.Stage3ShadowTests.test_08_missing_files_and_stale_data) ... ok
+test_09_lookahead_and_asof_order (test_stage3_shadow.Stage3ShadowTests.test_09_lookahead_and_asof_order) ... ok
+test_10_duplicate_bars_and_events (test_stage3_shadow.Stage3ShadowTests.test_10_duplicate_bars_and_events) ... ok
+test_11_manifest_flow_and_missing_manifest (test_stage3_shadow.Stage3ShadowTests.test_11_manifest_flow_and_missing_manifest) ... ok
+test_12_historical_replay_separate (test_stage3_shadow.Stage3ShadowTests.test_12_historical_replay_separate) ... ok
+test_13_ledger_matches_state_transitions (test_stage3_shadow.Stage3ShadowTests.test_13_ledger_matches_state_transitions) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.017s
+
+OK

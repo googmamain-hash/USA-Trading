@@ -1,0 +1,22 @@
+test_asof_before_state_refused (test_r18_runner.RunnerTests.test_asof_before_state_refused) ... ok
+test_failed_rerun_keeps_prior_state_unchanged (test_r18_runner.RunnerTests.test_failed_rerun_keeps_prior_state_unchanged) ... ok
+test_forward_boundary_minimum_enforced (test_r18_runner.RunnerTests.test_forward_boundary_minimum_enforced) ... ok
+test_forward_signal_no_lookahead (test_r18_runner.RunnerTests.test_forward_signal_no_lookahead) ... ok
+test_forward_start_immutable (test_r18_runner.RunnerTests.test_forward_start_immutable) ... ok
+test_historical_not_backfilled_state_starting_before_boundary (test_r18_runner.RunnerTests.test_historical_not_backfilled_state_starting_before_boundary) ... ok
+test_missing_events_file_fails_closed (test_r18_runner.RunnerTests.test_missing_events_file_fails_closed) ... ok
+test_non_session_asof_fails_closed (test_r18_runner.RunnerTests.test_non_session_asof_fails_closed) ... ok
+test_progression_records_entry_on_exact_next_session_open (test_r18_runner.RunnerTests.test_progression_records_entry_on_exact_next_session_open) ... ok
+test_rerun_byte_identical_and_changes_empty (test_r18_runner.RunnerTests.test_rerun_byte_identical_and_changes_empty) ... ok
+test_separation_historical_replay_not_invoked_and_r15_untouched (test_r18_runner.RunnerTests.test_separation_historical_replay_not_invoked_and_r15_untouched) ... ok
+test_spy_duplicate_date_fails_closed (test_r18_runner.RunnerTests.test_spy_duplicate_date_fails_closed) ... ok
+test_spy_invalid_price_fails_closed (test_r18_runner.RunnerTests.test_spy_invalid_price_fails_closed) ... ok
+test_spy_mid_window_gap_fails_closed (test_r18_runner.RunnerTests.test_spy_mid_window_gap_fails_closed) ... ok
+test_spy_missing_on_asof_fails_closed (test_r18_runner.RunnerTests.test_spy_missing_on_asof_fails_closed) ... ok
+test_stale_stock_input_fails_closed (test_r18_runner.RunnerTests.test_stale_stock_input_fails_closed) ... ok
+test_text_output_cannot_escape_root (test_r18_runner.RunnerTests.test_text_output_cannot_escape_root) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.350s
+
+OK

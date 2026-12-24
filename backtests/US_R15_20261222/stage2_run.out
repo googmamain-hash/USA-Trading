@@ -1,0 +1,88 @@
+R15 Stage 2 — PEAD reproduction / volume split
+counts: {'strong': 7876, 'pass': 7759, 'fail_valid': 51, 'unknown': 66, 'eligible': 7810, 'r14_placebo': 117, 'counts_match_r14': True}
+unknown reasons: [{'reason': 'short_history_lt20', 'n': 65}, {'reason': 'history_nonpositive', 'n': 1}]
+
+R14 reconciliation: OK
+  {'arm': 'ALL_STRONG', 'ref_arm': 'A_ORIG', 'cost_bp': 2, 'my_mean_bp': 20.124078967039694, 'r14_mean_bp': 20.124078967039694, 'diff': 0.0, 'my_events': 7876, 'r14_events': 7876, 'exact': True}
+  {'arm': 'ALL_STRONG', 'ref_arm': 'A_ORIG', 'cost_bp': 5, 'my_mean_bp': 17.124078967039694, 'r14_mean_bp': 17.124078967039694, 'diff': 0.0, 'my_events': 7876, 'r14_events': 7876, 'exact': True}
+  {'arm': 'ALL_STRONG', 'ref_arm': 'A_ORIG', 'cost_bp': 10, 'my_mean_bp': 12.124078967039695, 'r14_mean_bp': 12.124078967039695, 'diff': 0.0, 'my_events': 7876, 'r14_events': 7876, 'exact': True}
+  {'arm': 'VOL_PASS', 'ref_arm': 'A_FILTER', 'cost_bp': 2, 'my_mean_bp': 20.92112092224863, 'r14_mean_bp': 20.92112092224863, 'diff': 0.0, 'my_events': 7759, 'r14_events': 7759, 'exact': True}
+  {'arm': 'VOL_PASS', 'ref_arm': 'A_FILTER', 'cost_bp': 5, 'my_mean_bp': 17.92112092224863, 'r14_mean_bp': 17.92112092224863, 'diff': 0.0, 'my_events': 7759, 'r14_events': 7759, 'exact': True}
+  {'arm': 'VOL_PASS', 'ref_arm': 'A_FILTER', 'cost_bp': 10, 'my_mean_bp': 12.921120922248628, 'r14_mean_bp': 12.921120922248628, 'diff': 0.0, 'my_events': 7759, 'r14_events': 7759, 'exact': True}
+  {'arm': 'VOL_FAIL_VALID+VOL_UNKNOWN', 'ref_arm': 'A_PLACEBO', 'cost_bp': 2, 'my_mean_bp': -32.73274607967934, 'r14_mean_bp': -32.73274607967936, 'diff': 2.1316282072803006e-14, 'my_events': 117, 'r14_events': 117, 'exact': True}
+  {'arm': 'VOL_FAIL_VALID+VOL_UNKNOWN', 'ref_arm': 'A_PLACEBO', 'cost_bp': 5, 'my_mean_bp': -35.73274607967934, 'r14_mean_bp': -35.73274607967935, 'diff': 1.4210854715202004e-14, 'my_events': 117, 'r14_events': 117, 'exact': True}
+  {'arm': 'VOL_FAIL_VALID+VOL_UNKNOWN', 'ref_arm': 'A_PLACEBO', 'cost_bp': 10, 'my_mean_bp': -40.73274607967934, 'r14_mean_bp': -40.73274607967935, 'diff': 1.4210854715202004e-14, 'my_events': 117, 'r14_events': 117, 'exact': True}
+
+Funnel:
+                                  step                                                              rule    n
+strong_events_2015-01-01_to_2026-11-30              reaction>=2%, complete D+1 open..D+10 close, deduped 7876
+                           volume_pass  20 finite positive prior volumes and volume_D > median(prior 20) 7759
+                     volume_fail_valid 20 finite positive prior volumes and volume_D <= median(prior 20)   51
+                        volume_unknown           volume history/volume_D insufficient to evaluate filter   66
+                       volume_eligible                             PASS + FAIL_VALID (filter computable) 7810
+               r14_placebo_all_nonpass              all non-PASS = FAIL_VALID + UNKNOWN; matches R14 117  117
+
+Arms (all costs):
+           arm  cost_bp  events  dates  win_pct    pf  mean_bp  eqdate_bp  hac10  first_bp  second_bp  port_active  port_dd                                                                                                                    cost_line
+    ALL_STRONG        2    7876   1684   50.863 1.107   20.124     24.203  2.061    31.627      8.609        4.092  -24.630  2 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+    ALL_STRONG        5    7876   1684   50.597 1.090   17.124     21.203  1.806    28.627      5.609        3.923  -24.752  5 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+    ALL_STRONG       10    7876   1684   50.178 1.063   12.124     16.203  1.381    23.627      0.609        3.642  -24.955 10 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+  VOL_ELIGIBLE        2    7810   1673   50.781 1.104   19.712     23.769  2.012    30.992      8.609        4.081  -24.649  2 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+  VOL_ELIGIBLE        5    7810   1673   50.512 1.088   16.712     20.769  1.758    27.992      5.609        3.912  -24.770  5 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+  VOL_ELIGIBLE       10    7810   1673   50.102 1.061   11.712     15.769  1.336    22.992      0.609        3.631  -24.973 10 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+      VOL_PASS        2    7759   1670   50.793 1.111   20.921     24.732  2.086    32.155      9.913        4.118  -24.489  2 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+      VOL_PASS        5    7759   1670   50.522 1.094   17.921     21.732  1.834    29.155      6.913        3.950  -24.611  5 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+      VOL_PASS       10    7759   1670   50.110 1.067   12.921     16.732  1.413    24.155      1.913        3.669  -24.816 10 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+VOL_FAIL_VALID        2      51     43   49.020 0.489 -164.236   -167.776 -1.633  -100.359   -291.990       -0.854   -8.634  2 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+VOL_FAIL_VALID        5      51     43   49.020 0.482 -167.236   -170.776 -1.660  -103.359   -294.990       -0.892   -8.696  5 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+VOL_FAIL_VALID       10      51     43   49.020 0.471 -172.236   -175.776 -1.704  -108.359   -299.990       -0.957   -8.801 10 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+   VOL_UNKNOWN        2      66     12   60.606 1.479   68.883     87.720  1.119    68.883        NaN        7.864   -1.836  2 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+   VOL_UNKNOWN        5      66     12   60.606 1.455   65.883     84.720  1.106    65.883        NaN        7.762   -1.836  5 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+   VOL_UNKNOWN       10      66     12   59.091 1.415   60.883     79.720  1.082    60.883        NaN        7.594   -1.835 10 bp round-trip deducted from event excess; SPY same-times leg benchmark at zero hedge cost; no borrow/slippage beyond cost
+
+Incremental:
+         arm_a          arm_b  cost_bp  events_a  events_b  mean_diff_event_bp  eqdate_diff_bp  hac10  first_bp  second_bp  paired_dates  paired_eqdate_diff_bp  paired_hac10  a_first  a_second  b_first  b_second
+      VOL_PASS   VOL_ELIGIBLE        2      7759      7810               1.209           0.514  1.166     0.358      0.691          1670                  0.960         1.505   14.697    12.787   14.339    12.095
+      VOL_PASS   VOL_ELIGIBLE        5      7759      7810               1.209           0.517  1.173     0.364      0.691          1670                  0.960         1.505   13.056    11.074   12.692    10.383
+      VOL_PASS   VOL_ELIGIBLE       10      7759      7810               1.209           0.522  1.184     0.373      0.691          1670                  0.960         1.505   10.320     8.220    9.947     7.529
+      VOL_PASS VOL_FAIL_VALID        2      7759        51             185.157          16.216  2.423    16.058     16.395            40                193.068         1.674   14.697    12.787   -1.361    -3.609
+      VOL_PASS VOL_FAIL_VALID        5      7759        51             185.157          14.584  2.180    14.473     14.711            40                193.068         1.674   13.056    11.074   -1.418    -3.636
+      VOL_PASS VOL_FAIL_VALID       10      7759        51             185.157          11.865  1.775    11.832     11.903            40                193.068         1.674   10.320     8.220   -1.512    -3.683
+      VOL_PASS     ALL_STRONG        2      7759      7876               0.797           0.182  0.334    -0.264      0.691          1670                  1.076         1.662   14.697    12.787   14.961    12.095
+      VOL_PASS     ALL_STRONG        5      7759      7876               0.797           0.196  0.363    -0.238      0.691          1670                  1.076         1.662   13.056    11.074   13.294    10.383
+      VOL_PASS     ALL_STRONG       10      7759      7876               0.797           0.220  0.411    -0.194      0.691          1670                  1.076         1.662   10.320     8.220   10.515     7.529
+VOL_FAIL_VALID     ALL_STRONG        2        51      7876            -184.360         -16.033 -2.423   -16.322    -15.704            43               -142.326        -1.628   -1.361    -3.609   14.961    12.095
+VOL_FAIL_VALID     ALL_STRONG        5        51      7876            -184.360         -14.388 -2.176   -14.711    -14.019            43               -142.326        -1.628   -1.418    -3.636   13.294    10.383
+VOL_FAIL_VALID     ALL_STRONG       10        51      7876            -184.360         -11.646 -1.762   -12.026    -11.212            43               -142.326        -1.628   -1.512    -3.683   10.515     7.529
+
+Concentration:
+           arm  events  dates  mean_events_per_date  max_events_one_date  top1_date_share_pct  top5_date_share_pct  top10_date_share_pct  dates_ge2_pct  max_events_one_symbol  top1_symbol_share_pct  top5_symbol_share_pct  symbols  top1_date top1_event_date  top1_date_eqmean_bp  worst1_date_eqmean_bp  top1_date_n top1_symbol  top1_symbol_mean_bp
+    ALL_STRONG    7876   1684                  4.68                   35                 0.44                 2.08                  3.77          67.87                     29                   0.37                   1.76      501 2023-11-02      2023-11-02              4914.31               -2785.84           35         NOW                12.33
+  VOL_ELIGIBLE    7810   1673                  4.67                   35                 0.45                 2.10                  3.80          67.72                     28                   0.36                   1.74      501 2023-11-02      2023-11-02              4914.31               -2785.84           35         NOW                11.39
+      VOL_PASS    7759   1670                  4.65                   35                 0.45                 2.04                  3.74          67.72                     28                   0.36                   1.75      501 2023-11-02      2023-11-02              4914.31               -2785.84           35        MNST               -82.03
+VOL_FAIL_VALID      51     43                  1.19                    3                 5.88                21.57                 35.29          16.28                      3                   5.88                  21.57       44 2022-04-28      2022-04-28               758.06               -2306.59            3         NEM              -229.18
+   VOL_UNKNOWN      66     12                  5.50                   20                30.30                74.24                 96.97          83.33                      1                   1.52                   7.58       66 2015-01-29      2015-01-29               706.94                -736.68           20        AAPL               404.02
+
+Robustness (5bp):
+           arm  events  dates  mean_bp_5  median_bp_5  mean_trim1_bp  mean_trim5_bp  mean_winsor1_bp  mean_drop_top1_event_bp  mean_drop_top5_events_bp  mean_drop_worst1_event_bp  mean_drop_worst5_events_bp  mean_drop_best1_date_bp  mean_drop_best5_dates_bp  eqdate_drop_best1_date_bp  eqdate_drop_best5_dates_bp  loo_symbol_min_bp  loo_symbol_max_bp  top1_date_share_pct  top10_date_share_pct  top1_symbol_share_pct  top5_symbol_share_pct
+    ALL_STRONG    7876   1684      17.12         5.94          11.69           6.59            14.32                    15.98                     13.16                      17.81                       19.95                    16.50                     14.44                      18.30                       13.61              15.54              18.10                 0.44                  3.77                   0.37                   1.76
+  VOL_ELIGIBLE    7810   1673      16.71         5.41          11.24           6.17            13.86                    15.56                     12.71                      17.40                       19.56                    16.08                     14.01                      17.84                       13.13              15.11              17.71                 0.45                  3.80                   0.36                   1.74
+      VOL_PASS    7759   1670      17.92         5.43          12.32           7.02            14.96                    16.76                     13.90                      18.62                       20.79                    17.29                     15.20                      18.80                       14.08              16.31              18.93                 0.45                  3.74                   0.36                   1.75
+VOL_FAIL_VALID      51     43    -167.24       -84.16        -167.24        -130.45          -160.38                  -185.74                   -254.10                    -124.45                      -33.65                  -185.74                   -253.16                    -192.89                     -275.25            -190.44            -124.45                 5.88                 35.29                   5.88                  21.57
+   VOL_UNKNOWN      66     12      65.88        63.20          65.88          54.52            61.49                    39.69                    -15.50                      83.94                      135.40                    45.85                    -57.11                      28.16                     -153.05              39.69              83.94                30.30                 96.97                   1.52                   7.58
+
+Baseline:
+  {'metric': 'SPY_buy_hold_2015-01-02_to_2026-11-30_total_pct', 'value': 256.77359684564084, 'detail': 'sessions=2995'}
+  {'metric': 'SPY_buy_hold_2015-01-02_to_2026-11-30_maxdd_pct', 'value': -34.10474670449847, 'detail': 'daily close-to-close'}
+  {'metric': 'SPY_buy_hold_strong_event_span_total_pct', 'value': 258.9363768819815, 'detail': '2015-01-08..2026-12-01 sessions=2992'}
+  {'metric': 'SPY_buy_hold_strong_event_span_maxdd_pct', 'value': -34.10474670449848, 'detail': 'daily close-to-close'}
+  {'metric': 'ALL_STRONG_mean_stock_return_0bp', 'value': 74.7282984327069, 'detail': 'D+1 open to D+10 close'}
+  {'metric': 'ALL_STRONG_mean_spy_same_times_0bp', 'value': 52.604219465666176, 'detail': 'SPY open(D+1) to close(D+10)'}
+  {'metric': 'ALL_STRONG_mean_excess_0bp', 'value': 22.124078967039697, 'detail': 'stock minus SPY same times'}
+
+Halves (5bp), all arms:
+  ALL_STRONG     n=7876 mean=  17.124 win=50.60% PF=1.090 H1=  28.627 H2=   5.609 HAC10= 1.806 eqdate=  21.203 portDD= -24.75%
+  VOL_ELIGIBLE   n=7810 mean=  16.712 win=50.51% PF=1.088 H1=  27.992 H2=   5.609 HAC10= 1.758 eqdate=  20.769 portDD= -24.77%
+  VOL_PASS       n=7759 mean=  17.921 win=50.52% PF=1.094 H1=  29.155 H2=   6.913 HAC10= 1.834 eqdate=  21.732 portDD= -24.61%
+  VOL_FAIL_VALID n=  51 mean=-167.236 win=49.02% PF=0.482 H1=-103.359 H2=-294.990 HAC10=-1.660 eqdate=-170.776 portDD=  -8.70%
+  VOL_UNKNOWN    n=  66 mean=  65.883 win=60.61% PF=1.455 H1=  65.883 H2=     nan HAC10= 1.106 eqdate=  84.720 portDD=  -1.84%

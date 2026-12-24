@@ -1,0 +1,91 @@
+{
+ "asof": "2026-12-18",
+ "changes": [
+  {
+   "event": "SIGNAL",
+   "key": "CCL|2026-12-18",
+   "reaction": 0.06509884
+  },
+  {
+   "event": "SIGNAL",
+   "key": "DRI|2026-12-18",
+   "reaction": 0.05986783
+  }
+ ],
+ "counts": {
+  "duplicate_events_deduped": 0,
+  "entries_recorded": 0,
+  "entry_unavailable": 0,
+  "exit_unavailable": 0,
+  "exits_recorded": 0,
+  "future_events_ignored": 0,
+  "historical_rejected": 29,
+  "missed_signal_window_ignored": 0,
+  "new_signals": 2,
+  "reaction_unavailable": 0,
+  "weak_ignored": 2
+ },
+ "data_stale": false,
+ "events": {
+  "events_rows_raw": 33,
+  "events_valid": 33,
+  "invalid_event_time_rows": 0,
+  "naive_event_time_rows": 0
+ },
+ "forward_start": "2026-12-18",
+ "input": {
+  "bars_max_date_used": "2026-12-18",
+  "bars_rows_invalid_dropped": 0,
+  "bars_rows_raw": 39290,
+  "bars_rows_usable": 39290,
+  "bars_rows_used_le_asof": 38787,
+  "duplicate_bar_keys": [],
+  "duplicate_bar_rows_excluded": 0,
+  "future_bar_rows_ignored": 503,
+  "manifest": "shadow_input_2026-12-18\\manifest.json"
+ },
+ "mode": "FORWARD_SHADOW",
+ "note": "Forward-only paper shadow. No orders, network, schedule or LLM.",
+ "positions_status": {
+  "CLOSED": 0,
+  "ENTRY_UNAVAILABLE": 0,
+  "EXIT_UNAVAILABLE": 0,
+  "OPEN": 0,
+  "PENDING_ENTRY": 2,
+  "REACTION_UNAVAILABLE": 0
+ },
+ "positions_summary": {
+  "CCL|2026-12-18": {
+   "D": "2026-12-18",
+   "entry": null,
+   "entry_date": "2026-12-21",
+   "exit": null,
+   "exit_date": "2027-01-05",
+   "net_excess_bp_5": null,
+   "net_return_pct_5bp": null,
+   "reaction": 0.06509884,
+   "status": "PENDING_ENTRY",
+   "symbol": "CCL",
+   "vclass": "PASS",
+   "volume_ratio": 4.741073
+  },
+  "DRI|2026-12-18": {
+   "D": "2026-12-18",
+   "entry": null,
+   "entry_date": "2026-12-21",
+   "exit": null,
+   "exit_date": "2027-01-05",
+   "net_excess_bp_5": null,
+   "net_return_pct_5bp": null,
+   "reaction": 0.05986783,
+   "status": "PENDING_ENTRY",
+   "symbol": "DRI",
+   "vclass": "PASS",
+   "volume_ratio": 3.19521
+  }
+ },
+ "schema": "pead_shadow_v1",
+ "state_positions": 2,
+ "state_written": true,
+ "status": "OK"
+}

@@ -113,6 +113,7 @@ CAPTURE_WINDOW_S = 30        # first synchronous snapshot within 30 s
 MAX_QUOTE_AGE_S = 2.0        # O: age <= 2 seconds
 QTY = 1                      # O: one package per signal
 REFERENCE_MAX_AGE_S = 30.0   # --spot-json live reference must be <= 30 s old
+REFERENCE_SKEW_S = 2.0       # provider quote clock may lead local clock by ~1 s
 
 # reason codes (raw records + decisions)
 R_MISSING_QUOTE = "MISSING_QUOTE"
@@ -336,9 +337,10 @@ def check_reference_freshness(spots: dict[str, dict[str, Any]],
                               now: datetime | None = None) -> dict[str, float]:
     """Validate a contemporaneous spot reference for BOTH underlyings.
 
-    age = now_utc - ts_utc must be in [0, REFERENCE_MAX_AGE_S] for SPX and
-    SPY.  Raises SystemExit with REFERENCE_STALE when the reference is
-    older than the limit (or from the future), REFERENCE_UNAVAILABLE when a
+    age = now_utc - ts_utc must be in [-REFERENCE_SKEW_S, REFERENCE_MAX_AGE_S]
+    for SPX and SPY (small negative ages allow provider-clock lead).  Raises
+    SystemExit with REFERENCE_STALE when the reference is older than the limit
+    or too far in the future, REFERENCE_UNAVAILABLE when a
     spot or its ts_utc is missing/unparseable - the daily-close fallback is
     NEVER accepted here (dry-only, see emit_contracts).  Returns the
     per-symbol ages in seconds.
@@ -363,10 +365,10 @@ def check_reference_freshness(spots: dict[str, dict[str, Any]],
             raise SystemExit(f"{R_REFERENCE_UNAVAILABLE}: {sym} ts_utc unparseable "
                              f"({ts!r}): {exc}") from exc
         age = (now - ts_dt).total_seconds()
-        if age < 0 or age > REFERENCE_MAX_AGE_S:
+        if age < -REFERENCE_SKEW_S or age > REFERENCE_MAX_AGE_S:
             raise SystemExit(
                 f"{R_REFERENCE_STALE}: {sym} reference age {age:.3f}s outside "
-                f"[0, {REFERENCE_MAX_AGE_S:.0f}] s (ts_utc={ts}); re-capture "
+                f"[{-REFERENCE_SKEW_S:g}, {REFERENCE_MAX_AGE_S:.0f}] s (ts_utc={ts}); re-capture "
                 "the spot contemporaneously")
         ages[sym] = round(age, 6)
     return ages

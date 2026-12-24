@@ -1,0 +1,7 @@
+R15 Stage 3 local shadow restart-idempotence check (same as_of 2026-12-18, same manifest)
+state.json  sha256: first run = rerun = 03f860dddda53a084ce8de0852431f60200944c5d0e9d5cd434a680639830ae1
+ledger.jsonl sha256: first run = rerun = b4835846183c544974e01fef02811951718208cace1566c42a7011e7fd342f52
+rerun changes: []
+run1 counts: {"duplicate_events_deduped": 0, "entries_recorded": 0, "entry_unavailable": 0, "exit_unavailable": 0, "exits_recorded": 0, "future_events_ignored": 0, "historical_rejected": 29, "missed_signal_window_ignored": 0, "new_signals": 2, "reaction_unavailable": 0, "weak_ignored": 2}
+run2 counts: {"duplicate_events_deduped": 0, "entries_recorded": 0, "entry_unavailable": 0, "exit_unavailable": 0, "exits_recorded": 0, "future_events_ignored": 0, "historical_rejected": 29, "missed_signal_window_ignored": 0, "new_signals": 0, "reaction_unavailable": 0, "weak_ignored": 2}
+first-run report: shadow_run_2026-12-18.json; rerun report: shadow_run_2026-12-18_rerun.json

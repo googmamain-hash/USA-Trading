@@ -1,0 +1,30 @@
+US-R15 Stage 1 replay audit — 2026-12-21 (READ-ONLY, no fills computed)
+root: C:\USA Trading\jobs\paper_watch
+asof: 2026-12-21T16:00:00-05:00
+PRIMARY CLASSIFICATION: INPUT_GAP_MISSING_VIX_VIX3M
+decision: status=LOCKED regime=UNKNOWN route=CASH at=2026-12-21T10:31:06.493442-05:00 class=INPUT_GAP_MISSING_VIX_VIX3M
+decision reason: Missing or stale price or volatility bar
+input check: codes=['MISSING_VIX_VIX3M'] evidence={'price_age_s': 66.493442, 'daily_date': '2026-12-18', 'vol_issues': ['No aligned fresh minute'], 'vix_evidence': 'intraday empty/missing'}
+
+Arms:
+  Trend    route=GAP     class=GAP_NO_TRADE
+  Theta    route=GAP     class=GAP_NO_TRADE
+  Momentum route=GAP     class=GAP_NO_TRADE
+  BCCS     route=GAP     class=GAP_NO_TRADE
+  TTM      route=GAP     class=GAP_NO_TRADE
+positions opened: 0; unpriced positions: 0
+
+SPY snapshot receipts audited: 68 files; with issues: 67; issue counts: {'STALE_LEG_TIMESTAMP': 67, 'LEG_UNDATED': 67}
+  - SPY_2026-12-22_102914556493.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_103106352480.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_103609260543.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_104102290039.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_104604858873.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_105108847746.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_105601778157.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+  - SPY_2026-12-22_110104889645.json: ['STALE_LEG_TIMESTAMP', 'LEG_UNDATED'] (fresh legs 0/285)
+
+counts: {'GAP_NO_TRADE': 5}
+findings:
+  {"code": "MISSING_VIX_VIX3M", "scope": "decision", "detail": "{'price_age_s': 66.493442, 'daily_date': '2026-12-18', 'vol_issues': ['No aligned fresh minute'], 'vix_evidence': 'intraday empty/missing'}"}
+
